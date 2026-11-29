@@ -1,59 +1,150 @@
-/* Dawn at the Rail: draws the Today at the Rail box from data/today.json.
-   Used by the Squarespace embed:  <div id="dar-today"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
-   Rules (Chris, Nov 27): one same-size box per Blue Ribbon Selection, even from the same track;
-   the Play the episode box is one grid cell, same size; scratched selections leave the grid and appear in the Scratches line. */
+/* Dawn at the Rail: self-updating website boxes, all drawn from data/today.json.
+   Squarespace Embed (Code Snippet) blocks, one per spot:
+     Home, Today box:   <div id="dar-today"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
+     Home, record:      <div id="dar-record"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
+     Full Cards page:   <div id="dar-fullcard"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
+   The script draws whichever of the three spots are on the page.
+
+   Dawn switch (runbook, Nov 29): the evening run loads the next day into "day" with
+   "publish_at" = Fort Lauderdale civil dawn (UTC). Until that moment visitors keep seeing
+   "previous"; from that moment they see "day". Scratch updates rewrite "day" in place.
+
+   Rules (Chris): one same-size box per Blue Ribbon Selection, even from the same track; the
+   Play the episode box is one grid cell, same size; scratched selections leave the grid and
+   appear only in the Scratches line. Covers are never shown. Money is on a flat $2 basis. */
 (function () {
+  if (window.__darBoxes) { window.__darBoxes.redraw(); return; }
+  var last = null;
   var BASE = "https://dawnattherail.github.io/today/";
-  var el = document.getElementById("dar-today");
-  if (!el) return;
   var ROS = '<svg class="ros" width="18" height="22" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 11 2 20 5.5 17.5 8 20 8 12Z M12 11 14 20 10.5 17.5 8 20 8 12Z" fill="#E0A226"/><circle cx="8" cy="7" r="6.4" fill="#fff" stroke="#E0A226" stroke-width="1.6"/><circle cx="8" cy="7" r="3.4" fill="#1F4E9E"/></svg>';
-  var TAG = {ok: ["t-ok", "Still running after scratches"], new: ["t-new", "Became a Blue Ribbon Selection after scratches"], pre: ["", ""],
-             won: ["t-ok", "Won"], lost: ["t-off", "Did not win"]};
+  var ROS_S = ROS.replace('width="18" height="22"', 'width="12" height="15"');
+  var TAG = {ok: ["t-ok", "Still running after scratches"], new: ["t-new", "Became a Blue Ribbon Selection after scratches"],
+             pre: ["t-pre", "Scratches checked before first post"], won: ["t-ok", "Won"], lost: ["t-off", "Did not win"]};
   var CSS = '.dtr{font-family:"Source Serif Pro","Source Serif 4",Georgia,serif;color:#0F2F35;line-height:1.5;padding:8px 0}.dtr *{box-sizing:border-box}' +
     '.dtr .date{color:#B8841A;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin:0 0 6px}' +
     '.dtr h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:2.1rem;margin:0 0 6px}' +
     '.dtr .upd{font-size:.9rem;color:#3b5a60;margin:0 0 22px}' +
     '.dtr .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(240px,calc((100% - 36px)/3))),1fr));grid-auto-rows:1fr;gap:18px}' +
-    '.dtr .card{border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px}' +
-    '.dtr .trk{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}' +
-    '.dtr .meta{font-size:.85rem;margin:0}.dtr .horse{font-weight:700;font-size:1.08rem;margin:0}' +
+    '.dtr .card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px}' +
+    '.dtr .trk{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}' +
+    '.dtr .meta{font-size:.85rem;margin:0;color:#3b5a60}.dtr .horse{font-weight:700;font-size:1.08rem;margin:0}' +
     '.dtr .brhead{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#1F4E9E;font-size:1.2rem;margin:0 0 12px}' +
-    '.dtr .card.br{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top:4px solid #E0A226}.dtr .card.br .meta{color:#D7E2F5}' +
+    '.dtr .card.br{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top:4px solid #E0A226}.dtr .card.br .trk,.dtr .card.br .horse{color:#fff}.dtr .card.br .meta{color:#D7E2F5}' +
     '.dtr .tag{display:table;margin-top:6px;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px}' +
-    '.dtr .t-ok{background:#E3EFE6;color:#1F5A33}.dtr .t-new{background:#FBEBC4;color:#7A5410}.dtr .t-off{background:#F3DEDA;color:#8A2D1F}' +
+    '.dtr .t-pre{background:#E6ECF5;color:#1F3E6E}.dtr .t-ok{background:#E3EFE6;color:#1F5A33}.dtr .t-new{background:#FBEBC4;color:#7A5410}.dtr .t-off{background:#F3DEDA;color:#8A2D1F}' +
     '.dtr .show{background:#154750;color:#FBF6EA}.dtr .show p{margin:0 0 14px;font-size:1.02rem}' +
     '.dtr .btn{display:inline-block;background:#E0A226;color:#0F2F35;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
     '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
-    '@media(max-width:560px){.dtr h2{font-size:1.7rem}}';
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function render(d) {
+    /* Full Cards */
+    '.dtr .legend{font-size:.9rem;color:#3b5a60;margin:0 0 18px}' +
+    '.dtr .key{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;font-weight:700;padding:3px 10px;border-radius:8px}' +
+    '.dtr .fc{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px;margin:0 0 18px}' +
+    '.dtr table{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}.dtr th:nth-child(1){width:12%}.dtr th:nth-child(2){width:18%}.dtr th:nth-child(3){width:38%}' +
+    '.dtr th{text-align:left;font-size:.8rem;color:#3b5a60;font-weight:700;border-bottom:1px solid #e8e0cc;padding:6px 8px}' +
+    '.dtr td{padding:8px;border-bottom:1px solid #f1ebdc;vertical-align:top}' +
+    '.dtr tr.blue td{background:#1F4E9E;color:#fff;border-bottom:1px solid #173E80}.dtr tr.blue td:first-child{box-shadow:inset 5px 0 0 #E0A226}' +
+    '.dtr .ribbon{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#1F4E9E;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:2px 8px 2px 4px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase}' +
+    '.dtr .skip{font-size:.8rem;color:#8a7a55;font-style:italic}' +
+    /* Record */
+    '.dtr .rec{display:flex;gap:32px;align-items:center}.dtr .rec>div{flex:1}' +
+    '.dtr .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}' +
+    '.dtr .big{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.9rem;color:#154750;margin:0 0 4px}' +
+    '.dtr .small{font-size:.95rem;color:#3b5a60;margin:0}.dtr .rec p{margin:0 0 12px;font-size:1.08rem}.dtr .rec .card p{margin:0}.dtr .rec .big{font-size:1.9rem;margin:0 0 4px}.dtr .rec .small{font-size:.95rem}' +
+    '@media(max-width:760px){.dtr .rec{flex-direction:column;align-items:stretch}.dtr .cards{grid-template-columns:1fr}}' +
+    '@media(max-width:560px){.dtr h2{font-size:1.7rem}.dtr td,.dtr th{padding:6px 4px;font-size:.85rem}}';
+
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;"); }
+  function wrap(inner) { return '<style>' + CSS + '</style><div class="dtr">' + inner + '</div>'; }
+
+  /* Which day to show: "day" once publish_at has passed, otherwise "previous". */
+  function pick(data, now) {
+    if (!data.day) return data;                       /* old one-day format */
+    var at = data.publish_at ? Date.parse(data.publish_at) : 0;
+    if (!at || now >= at || !data.previous) return data.day;
+    return data.previous;
+  }
+
+  function today(el, d) {
     var sel = d.selections || [];
     var cards = sel.map(function (p) {
       var t = TAG[p.status] || TAG.pre;
       return '<div class="card br"><p class="trk">' + ROS + esc(p.track) + '</p><p class="meta">Race ' + esc(p.race) + ' &middot; ' + esc(p.post) +
-        '</p><p class="horse">' + esc(p.horse) + '</p>' + (t[0] ? '<span class="tag ' + t[0] + '">' + t[1] + '</span>' : '') + '</div>';
+        '</p><p class="horse">' + esc(p.horse) + '</p><span class="tag ' + t[0] + '">' + t[1] + '</span></div>';
     });
     cards.push('<div class="card show"><p>Watch Birdie break down today\'s card in about 90 seconds.</p><a class="btn" href="' + esc(d.show_url || "#") + '" target="_blank" rel="noopener">Play the episode</a></div>');
     var scr = (d.scratch_notes && d.scratch_notes.length) ? d.scratch_notes.map(function (s) { return "<p>" + s + "</p>"; }).join("")
-      : "<p>Morning scratches are checked about an hour before each track's first post.</p>";
-    el.innerHTML = '<style>' + CSS + '</style><div class="dtr">' +
+      : "<p>Scratches are checked about an hour before each track's first post.</p>";
+    var res = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
+    el.innerHTML = wrap(
       (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
-      '<p class="upd">' + (d.phase === "night" ? "Posted the night before &middot; Scratches not checked yet" : "Scratches checked &middot; Updated " + esc(d.updated)) + '</p>' +
-      '<p class="brhead">' + ROS + 'Blue Ribbon Selections &middot; ' + sel.length + ' today</p>' +
-      (sel.length ? '<div class="grid">' + cards.join("") + '</div>' : '<p>No Blue Ribbon Selections today. We only bet when the numbers say so.</p>') +
+      '<p class="upd">' + (d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>' +
+      '<p class="brhead">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + ' &middot; ' + (sel.length || 'none') + ' today</p>' +
+      '<div class="grid">' + (sel.length ? '' : '<div class="card"><p class="trk">No Blue Ribbon Selections today</p><p class="meta">' + esc(d.no_selection_note || "We only bet when the numbers say so.") + '</p></div>') + cards.join("") + '</div>' +
       '<p class="tot">' + (d.totals_line || "") + '<a href="/full-card">See every race on Today\'s Full Cards &rarr;</a></p>' +
-      '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div></div>';
+      (res ? '<div class="scr">' + res + '</div>' : '') +
+      '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>');
+  }
+
+  function fullcard(el, d) {
+    var fc = d.fullcard || {rows: []}, byTrack = {}, order = [];
+    fc.rows.forEach(function (r) { if (!byTrack[r.track]) { byTrack[r.track] = []; order.push(r.track); } byTrack[r.track].push(r); });
+    order.sort();
+    var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
+      '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' +
+      '<p class="legend">Birdie\'s top pick and second choice in every race we cover. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
+    order.forEach(function (t) {
+      var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
+        return '<tr class="' + (r.blue ? 'blue' : '') + '"><td>R' + esc(r.race) + '</td><td>' + esc(r.post) + '</td><td><b>' + esc(r.top) + '</b>' +
+          (r.blue ? '<span class="ribbon">' + ROS_S + 'Blue Ribbon</span>' : '') +
+          (r.skip ? '<div class="skip">No Blue Ribbon Selection in this race: ' + esc(r.skip) + '</div>' : '') + '</td><td>' + esc(r.second || '') + '</td></tr>';
+      }).join("");
+      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>Top pick</th><th>Second</th></tr>' + rows + '</table></div>';
+    });
+    if (!order.length) html += '<p>No races today.</p>';
+    html += '<p class="scr"><b>Scratches:</b> ' + (fc.scratch_note || "Scratches are marked here after each track's scratch check.") + '</p>';
+    el.innerHTML = wrap(html);
+  }
+
+  function record(el, d) {
+    var r = d.record || {};
+    el.innerHTML = wrap('<div class="rec"><div><h2>The record. All of it.</h2>' +
+      '<p>Every pick we bet, winners and losers, posted the day after. No cherry-picking, no "should have had it."</p>' +
+      '<p class="small">Every pick posted live since Oct 25, 2026, through ' + esc(r.through) + '. Figures use a flat $2 win bet on every pick.</p></div>' +
+      '<div class="cards" style="flex:1.4">' +
+      '<div class="card"><p class="big">' + esc(r.bets) + '</p><p class="small">bets since we went live</p></div>' +
+      '<div class="card"><p class="big">' + esc(r.back_per_2) + '</p><p class="small">back for every $2 bet</p></div>' +
+      '<div class="card"><p class="big">' + esc(r.net) + '</p><p class="small">' + (String(r.net || "").charAt(0) === "-" ? "behind" : "ahead") + ' since we went live</p></div>' +
+      '</div></div>');
+  }
+
+  var spots = {"dar-today": today, "dar-fullcard": fullcard, "dar-record": record};
+  function draw(data) {
+    last = data;
+    var d = pick(data, Date.now());
+    Object.keys(spots).forEach(function (id) { var el = document.getElementById(id); if (el) spots[id](el, d); });
+    /* If the dawn switch is still ahead and the page stays open, flip on time. */
+    if (data.day && data.publish_at) {
+      var wait = Date.parse(data.publish_at) - Date.now();
+      if (wait > 0 && wait < 864e5) setTimeout(function () { load(); }, wait + 2000);
+    }
+  }
+  function load() {
+    fetch(BASE + "data/today.json?t=" + Date.now(), {cache: "no-store"})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(draw)
+      .catch(function () {
+        Object.keys(spots).forEach(function (id) { var el = document.getElementById(id);
+          if (el) el.innerHTML = '<p style="font-family:Georgia,serif">Today\'s picks are loading slowly. Please refresh in a minute.</p>'; });
+      });
   }
   if (!document.getElementById("dar-fonts")) {
     var l = document.createElement("link"); l.id = "dar-fonts"; l.rel = "stylesheet";
     l.href = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap";
     document.head.appendChild(l);
   }
-  fetch(BASE + "data/today.json?t=" + Date.now(), {cache: "no-store"})
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .catch(function () { el.innerHTML = '<p style="font-family:Georgia,serif">Today\'s picks are loading slowly. Please refresh in a minute.</p>'; });
+  window.__darBoxes = {redraw: function () { if (last) draw(last); }, pick: pick};
+  load();
 })();
