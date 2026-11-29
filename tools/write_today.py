@@ -17,7 +17,7 @@ Dawn switch (runbook adopted Nov 29, 2026):
 
 day.json:
 {
-  "date": "2026-12-12", "date_label": "Saturday, December 12, 2026",
+  "date": "2027-01-02", "date_label": "Saturday, January 2, 2027",
   "phase": "night" | "morning", "updated": "11:40 AM ET",
   "selections": [ {"track": "Belmont", "race": 7, "post": "2:38 PM ET", "horse": "#3 Epitaph",
                    "status": "pre" | "ok" | "new"} ],
@@ -31,15 +31,15 @@ day.json:
 Rules (Chris):
  - One box per Blue Ribbon Selection. A scratched selection is NOT in "selections"; name it only in scratch_notes.
  - Covers are never published. Money is on a flat $2 basis.
- - Nothing real on this public repo before the dress rehearsal card (Dec 10, 2026, loaded the night of Dec 9).
-   Earlier dates must be marked "sample": true.
+ - Nothing real on this public repo before the dress rehearsal card (Dec 31, 2026, loaded the night of Dec 30;
+   launch moved to Jan 1, 2027). Earlier dates must be marked "sample": true.
 """
 import argparse, csv, datetime, json, os, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from civil_dawn import civil_dawn  # noqa: E402
 
-REAL_FROM = datetime.date(2026, 12, 10)   # dress rehearsal card; launch is Dec 11
+REAL_FROM = datetime.date(2026, 12, 31)   # dress rehearsal card; launch is Jan 1, 2027
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "data", "today.json")
 REQ = ["date", "date_label", "phase", "selections"]
@@ -90,14 +90,14 @@ def check(d):
     if any(k in d for k in ("cover", "covers")) or any("cover" in s for s in d["selections"]):
         sys.exit("cover data found: covers are never published")
     if datetime.date.fromisoformat(d["date"]) < REAL_FROM and not d.get("sample"):
-        sys.exit("Cards before Dec 10, 2026 may only be published as samples (\"sample\": true).")
+        sys.exit("Cards before Dec 31, 2026 may only be published as samples (\"sample\": true).")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True)
     ap.add_argument("--new-day", action="store_true", help="evening load: current day becomes previous, switch at civil dawn")
-    ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-10T11:32:00Z); 'now' to switch at once")
+    ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-31T11:42:00Z); 'now' to switch at once")
     ap.add_argument("--fullcard-csv")
     ap.add_argument("--record-json")
     ap.add_argument("--push", action="store_true")

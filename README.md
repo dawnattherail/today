@@ -15,4 +15,4 @@ flips on its own). Scratch updates run without `--new-day` and rewrite `day` in 
 
 Note: the raw JSON is public, so a loaded card can be read in this file before dawn by anyone who looks.
 
-Before Dec 10, 2026 the writer only accepts `"sample": true` data. Covers are never published.
+Before Dec 31, 2026 (the dress rehearsal card; launch is Jan 1, 2027) the writer only accepts `"sample": true` data. Covers are never published.
