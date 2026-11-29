@@ -54,6 +54,7 @@ def fullcard_rows(path):
             "track": r["track"], "race": int(r["race"]), "post": r["post_et"],
             "top": f"#{r['top_num']} {r['top_name']}",
             "second": f"#{r['second_num']} {r['second_name']}" if r.get("second_num") else "",
+            "third": f"#{r['third_num']} {r['third_name']}" if r.get("third_num") else "",
             "blue": r.get("is_blue", "").strip().upper() in ("Y", "YES", "TRUE", "1"),
             "skip": (r.get("skipped_reason") or "").strip().lower(),
         })
