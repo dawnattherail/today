@@ -66,7 +66,23 @@
     return data.previous;
   }
 
+  function noPicksText(d) {
+    return "No races at our tracks today." + (d.picks_back ? " Picks return " + d.picks_back + "." : "");
+  }
+
   function today(el, d) {
+    if (d.no_picks) {
+      var resN = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
+      el.innerHTML = wrap(
+        (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
+        '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
+        '<div class="grid"><div class="card"><p class="trk">No picks today</p><p class="meta">' + esc(noPicksText(d)) + '</p></div>' +
+        (d.show_url ? '<div class="card show"><p>Watch Birdie\'s latest show.</p><a class="btn" href="' + esc(d.show_url) + '" target="_blank" rel="noopener">Play the episode</a></div>' : '') +
+        '</div>' +
+        '<p class="tot">' + (d.totals_line || "") + '</p>' +
+        (resN ? '<div class="scr">' + resN + '</div>' : ''));
+      return;
+    }
     var sel = d.selections || [];
     var cards = sel.map(function (p) {
       var t = TAG[p.status] || TAG.pre;
@@ -89,6 +105,12 @@
   }
 
   function fullcard(el, d) {
+    if (d.no_picks) {
+      el.innerHTML = wrap((d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
+        '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' +
+        '<div class="card"><p class="trk">No picks today</p><p class="meta">' + esc(noPicksText(d)) + '</p></div>');
+      return;
+    }
     var fc = d.fullcard || {rows: []}, byTrack = {}, order = [];
     fc.rows.forEach(function (r) { if (!byTrack[r.track]) { byTrack[r.track] = []; order.push(r.track); } byTrack[r.track].push(r); });
     order.sort();

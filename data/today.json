@@ -1,6 +1,28 @@
 {
- "publish_at": "2026-12-01T11:26:00Z",
+ "publish_at": "2026-11-30T11:29:24Z",
  "day": {
+  "date": "2026-12-07",
+  "date_label": "Monday, December 7, 2026",
+  "phase": "night",
+  "selections": [],
+  "no_picks": true,
+  "picks_back": "Wednesday, Dec 9",
+  "fullcard": {
+   "rows": [],
+   "scratch_note": ""
+  },
+  "sample": true,
+  "status_line": "Sample data for testing. Not today's real card.",
+  "record": {
+   "through": "Nov 27",
+   "bets": 66,
+   "wins": 21,
+   "back_per_2": "$3.23",
+   "net": "$81.16"
+  },
+  "totals_line": "<b>Birdie&#x27;s top pick in every race since Oct 25:</b> 609 races, 176 winners (28.9%). Through Nov 27. "
+ },
+ "previous": {
   "sample": true,
   "status_line": "SAMPLE DATA: made-up horses to test the self-updating boxes. Not live picks.",
   "date": "2026-12-01",
@@ -46,95 +68,6 @@
      "race": 2,
      "post": "12:50 PM",
      "top": "#7 Fog Lifter",
-     "second": "#1 Second Cup",
-     "blue": true,
-     "skip": ""
-    },
-    {
-     "track": "Sample Park",
-     "race": 3,
-     "post": "1:20 PM",
-     "top": "#3 Rail Runner",
-     "second": "",
-     "blue": false,
-     "skip": "the race moved off the turf"
-    },
-    {
-     "track": "Example Downs",
-     "race": 1,
-     "post": "1:00 PM",
-     "top": "#5 Coffee at Dawn",
-     "second": "#6 Clocker's Pick",
-     "blue": false,
-     "skip": "2+ first-time starters"
-    },
-    {
-     "track": "Example Downs",
-     "race": 2,
-     "post": "1:30 PM",
-     "top": "#2 Gate Crasher",
-     "second": "#8 Long Shot Lou",
-     "blue": true,
-     "skip": ""
-    }
-   ],
-   "scratch_note": "Sample scratches applied."
-  },
-  "record": {
-   "through": "Nov 27",
-   "bets": 66,
-   "wins": 21,
-   "back_per_2": "$3.23",
-   "net": "$81.16"
-  },
-  "totals_line": "<b>Birdie&#x27;s top pick in every race since Oct 25:</b> 609 races, 176 winners (28.9%). Through Nov 27. "
- },
- "previous": {
-  "sample": true,
-  "status_line": "SAMPLE DATA: made-up horses to test the self-updating boxes. Not live picks.",
-  "date": "2026-11-30",
-  "date_label": "Monday, November 30, 2026",
-  "phase": "morning",
-  "updated": "11:40 AM ET",
-  "selections": [
-   {
-    "track": "Sample Park",
-    "race": 2,
-    "post": "12:50 PM ET",
-    "horse": "#7 Stopwatch Sally",
-    "status": "ok"
-   },
-   {
-    "track": "Example Downs",
-    "race": 2,
-    "post": "1:30 PM ET",
-    "horse": "#2 Gate Crasher",
-    "status": "new"
-   }
-  ],
-  "scratch_notes": [
-   "<b>Sample Park</b> Race 5: #9 Made Up Horse scratched, so no Blue Ribbon bet in that race."
-  ],
-  "results_notes": [
-   "<b>Sunday&#x27;s Blue Ribbon results (sample):</b> 2 bets, 1 winner."
-  ],
-  "show_url": "#",
-  "fullcard": {
-   "rows": [
-    {
-     "track": "Sample Park",
-     "race": 1,
-     "post": "12:20 PM",
-     "top": "#4 Morning Glory",
-     "second": "#2 Early Riser",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Sample Park",
-     "race": 2,
-     "post": "12:50 PM",
-     "top": "#7 Stopwatch Sally",
      "second": "#1 Second Cup",
      "blue": true,
      "skip": ""

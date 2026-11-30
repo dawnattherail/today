@@ -11,6 +11,12 @@ Dawn switch (runbook adopted Nov 29, 2026):
   -> the day already showing becomes "previous"; the new day goes in "day" with
      publish_at = Fort Lauderdale civil dawn for its date. Visitors keep seeing the
      previous day until that moment, then the new day.
+  No-picks day (none of our tracks run, usually Mon/Tue), Evening run the night before:
+    python3 tools/write_today.py --no-picks --date 2027-01-04 --picks-back "Wednesday, Jan 6" \
+        [--in extra.json] --record-json top_selection_totals.json --push
+  -> Today box and Full Card say "No picks today. ... Picks return Wednesday, Jan 6.",
+     switching at that date's civil dawn like any new day. --in is optional here (show_url,
+     results_notes); the record carries over from the day showing if --record-json is left out.
   Morning run, after each scratch pull that changes something:
     python3 tools/write_today.py --in day.json [--fullcard-csv fullcard_MMDD_scr.csv] --push
   -> rewrites "day" in place (same date required); publish_at and "previous" stay.
@@ -30,6 +36,7 @@ day.json:
 
 Rules (Chris):
  - One box per Blue Ribbon Selection. A scratched selection is NOT in "selections"; name it only in scratch_notes.
+ - No picks today: "no_picks": true, "picks_back": "Wednesday, Jan 6" (Chris, Nov 30).
  - Covers are never published. Money is on a flat $2 basis.
  - Nothing real on this public repo before the dress rehearsal card (Dec 31, 2026, loaded the night of Dec 30;
    launch moved to Jan 1, 2027). Earlier dates must be marked "sample": true.
@@ -89,13 +96,19 @@ def check(d):
             sys.exit(f"bad status {s.get('status')} (scratched picks go in scratch_notes only)")
     if any(k in d for k in ("cover", "covers")) or any("cover" in s for s in d["selections"]):
         sys.exit("cover data found: covers are never published")
-    if datetime.date.fromisoformat(d["date"]) < REAL_FROM and not d.get("sample"):
+    if d.get("no_picks") and d["selections"]:
+        sys.exit("a no-picks day cannot carry selections")
+    if datetime.date.fromisoformat(d["date"]) < REAL_FROM and not d.get("sample") and not d.get("no_picks"):
         sys.exit("Cards before Dec 31, 2026 may only be published as samples (\"sample\": true).")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="src", required=True)
+    ap.add_argument("--in", dest="src", help="day.json (optional with --no-picks)")
+    ap.add_argument("--no-picks", action="store_true", help="a day with no races at our tracks; implies --new-day")
+    ap.add_argument("--date", help="with --no-picks: the day, YYYY-MM-DD")
+    ap.add_argument("--picks-back", help='with --no-picks: when picks return, e.g. "Wednesday, Jan 6"')
+    ap.add_argument("--sample", action="store_true", help="mark the day as a sample (tests before launch)")
     ap.add_argument("--new-day", action="store_true", help="evening load: current day becomes previous, switch at civil dawn")
     ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-31T11:42:00Z); 'now' to switch at once")
     ap.add_argument("--fullcard-csv")
@@ -103,7 +116,22 @@ def main():
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
 
-    day = json.load(open(a.src))
+    if a.no_picks:
+        if not (a.date and a.picks_back):
+            sys.exit("--no-picks needs --date YYYY-MM-DD and --picks-back \"Wednesday, Jan 6\"")
+        dt = datetime.date.fromisoformat(a.date)
+        day = json.load(open(a.src)) if a.src else {}
+        day.update({"date": a.date, "date_label": f"{dt:%A}, {dt:%B} {dt.day}, {dt.year}", "phase": "night",
+                    "selections": [], "no_picks": True, "picks_back": a.picks_back,
+                    "fullcard": {"rows": [], "scratch_note": ""}})
+        a.new_day = True
+    elif not a.src:
+        sys.exit("--in day.json is required (except with --no-picks)")
+    else:
+        day = json.load(open(a.src))
+    if a.sample:
+        day["sample"] = True
+        day.setdefault("status_line", "Sample data for testing. Not today's real card.")
     check(day)
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
     if "day" not in old and old:          # migrate the old one-day format
@@ -118,6 +146,10 @@ def main():
             day["fullcard"]["scratch_note"] = day.pop("fullcard_scratch_note")
     if a.record_json:
         day["record"], day["totals_line"] = record_from(a.record_json)
+    elif a.no_picks:
+        for k in ("record", "totals_line"):
+            if k in cur and k not in day:
+                day[k] = cur[k]
     elif cur.get("date") == day["date"]:
         for k in ("record", "totals_line"):
             if k in cur and k not in day:
