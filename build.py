@@ -58,7 +58,7 @@ def build(date, updated, picks, scratches, banner=""):
             f' <p class="upd">{e(updated)}</p>\n <p class="brhead">{ROS}Blue Ribbon Selections</p>\n <div class="grid">\n' + "\n".join(cards) +
             f'\n </div>\n <div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>{scr}</div>\n</div>\n</body></html>\n')
 
-# Live daily pages are built outside this repo until launch (Dec 11).
+# Live daily pages are built outside this repo until launch (Jan 1, 2027; dress rehearsal card Dec 31, loaded Dec 30).
 # ---- Sample using the real Nov 26 morning scratches (Churchill, checked 10:31 AM ET) ----
 note = ('<p style="font:600 14px Georgia,serif;background:#154750;color:#FBF6EA;padding:8px 12px;border-radius:8px;margin:0 0 12px">'
         'SAMPLE: real Nov 26 morning scratches, to show the layout. Not live.</p>')
