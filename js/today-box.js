@@ -41,7 +41,7 @@
     '.dtr .legend{font-size:.9rem;color:#3b5a60;margin:0 0 18px}' +
     '.dtr .key{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;font-weight:700;padding:3px 10px;border-radius:8px}' +
     '.dtr .fc{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px;margin:0 0 18px}' +
-    '.dtr table{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}.dtr th:nth-child(1){width:12%}.dtr th:nth-child(2){width:18%}.dtr th:nth-child(3){width:38%}' +
+    '.dtr table{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed}.dtr th:nth-child(1){width:10%}.dtr th:nth-child(2){width:15%}.dtr th:nth-child(3){width:29%}.dtr th:nth-child(4),.dtr th:nth-child(5){width:23%}' +
     '.dtr th{text-align:left;font-size:.8rem;color:#3b5a60;font-weight:700;border-bottom:1px solid #e8e0cc;padding:6px 8px}' +
     '.dtr td{padding:8px;border-bottom:1px solid #f1ebdc;vertical-align:top}' +
     '.dtr tr.blue td{background:#1F4E9E;color:#fff;border-bottom:1px solid #173E80}.dtr tr.blue td:first-child{box-shadow:inset 5px 0 0 #E0A226}' +
@@ -53,7 +53,7 @@
     '.dtr .big{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.9rem;color:#154750;margin:0 0 4px}' +
     '.dtr .small{font-size:.95rem;color:#3b5a60;margin:0}.dtr .rec p{margin:0 0 12px;font-size:1.08rem}.dtr .rec .card p{margin:0}.dtr .rec .big{font-size:1.9rem;margin:0 0 4px}.dtr .rec .small{font-size:.95rem}' +
     '@media(max-width:760px){.dtr .rec{flex-direction:column;align-items:stretch}.dtr .cards{grid-template-columns:1fr}}' +
-    '@media(max-width:560px){.dtr h2{font-size:1.7rem}.dtr td,.dtr th{padding:6px 4px;font-size:.85rem}}';
+    '@media(max-width:560px){.dtr h2{font-size:1.7rem}.dtr .fc{padding:12px 8px}.dtr td,.dtr th{padding:6px 3px;font-size:.8rem;overflow-wrap:anywhere}}';
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;"); }
   function wrap(inner) { return '<style>' + CSS + '</style><div class="dtr">' + inner + '</div>'; }
@@ -116,14 +116,14 @@
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' +
-      '<p class="legend">Birdie\'s top pick and second choice in every race we cover. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
+      '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
         return '<tr class="' + (r.blue ? 'blue' : '') + '"><td>R' + esc(r.race) + '</td><td>' + esc(r.post) + '</td><td><b>' + esc(r.top) + '</b>' +
           (r.blue ? '<span class="ribbon">' + ROS_S + 'Blue Ribbon</span>' : '') +
-          (r.skip ? '<div class="skip">No Blue Ribbon Selection in this race: ' + esc(r.skip) + '</div>' : '') + '</td><td>' + esc(r.second || '') + '</td></tr>';
+          (r.skip ? '<div class="skip">No Blue Ribbon Selection in this race: ' + esc(r.skip) + '</div>' : '') + '</td><td>' + esc(r.second || '') + '</td><td>' + esc(r.third || '') + '</td></tr>';
       }).join("");
-      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>Top pick</th><th>Second</th></tr>' + rows + '</table></div>';
+      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>A</th><th>B</th><th>C</th></tr>' + rows + '</table></div>';
     });
     if (!order.length) html += '<p>No races today.</p>';
     html += '<p class="scr"><b>Scratches:</b> ' + (fc.scratch_note || "Scratches are marked here after each track's scratch check.") + '</p>';
