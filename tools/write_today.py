@@ -127,8 +127,9 @@ def record_from(path):
     rec = {"through": thr, "bets": live["bets"], "wins": live["wins"],
            "back_per_2": f"${live['returned_per_2_bet']:.2f}",
            "net": f"${net:,.2f}" if net >= 0 else f"-${-net:,.2f}"}
+    tt = datetime.date.fromisoformat(tops.get("last_graded_date", live["last_graded_date"]))
     totals = (f"<b>Birdie&#x27;s top pick in every race since Oct 25:</b> {tops['races']} races, "
-              f"{tops['wins']} winners ({tops['win_pct']}%). Through {thr}. ")
+              f"{tops['wins']} winners ({tops['win_pct']}%). Through {tt:%b} {tt.day}. ")
     return rec, totals
 
 
