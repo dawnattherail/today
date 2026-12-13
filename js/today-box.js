@@ -171,7 +171,7 @@
     var itm = rows.filter(function (r) { var f = parseInt(r.finish, 10); return f >= 1 && f <= 3; }).length;
     var bwins = S.blue_wins != null ? S.blue_wins : bw.length, bbets = S.blue_bets != null ? S.blue_bets : blue.length;
     var prof = num(S.blue_net_usd != null ? S.blue_net_usd : (S.blue_profit != null ? S.blue_profit : S.blue_net));
-    var twins = S.top_wins != null ? S.top_wins : tw, titm = S.top_itm != null ? S.top_itm : itm, races = S.races != null ? S.races : rows.length;
+    var twins = S.top_wins != null ? S.top_wins : tw, titm = S.top_itm != null ? S.top_itm : itm, races = S.top_starts != null ? S.top_starts : (S.races != null ? S.races : rows.filter(function (r) { return !r.note; }).length);
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(R.date_label) + '</p><h2>Results</h2>' +
       '<div class="sum">' +
@@ -187,7 +187,7 @@
       var body = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
         var cls = r.won ? (r.blue ? 'bwon' : 'won') : '';
         var badge = r.blue ? (r.won ? '<span class="bwin">' + ROS_S + 'Blue Ribbon winner</span>' : '<span class="btag">Blue Ribbon</span>') : '';
-        var fin = r.note && !r.finish ? esc(r.note) : (r.won ? 'Won' : esc(ordinal(r.finish) || '&ndash;'));
+        var fin = r.note && !r.finish ? (/scratch/i.test(r.note) ? 'Scratched' : esc(r.note)) : (r.won ? 'Won' : esc(ordinal(r.finish) || '&ndash;'));
         return '<tr class="' + cls + '"><td>R' + esc(r.race) + '</td><td><b>' + esc(r.top) + '</b>' + badge + '</td><td>' + fin + '</td><td>' + esc(r.winner) +
           '</td><td class="pay">' + esc(r.win) + '</td><td class="pay hide-s">' + esc(r.place) + '</td><td class="pay hide-s">' + esc(r.show) + '</td></tr>';
       }).join("");
