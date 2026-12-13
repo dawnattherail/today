@@ -17,6 +17,10 @@ Dawn switch (runbook adopted Nov 29, 2026):
   -> Today box and Full Card say "No picks today. ... Picks return Wednesday, Jan 6.",
      switching at that date's civil dawn like any new day. --in is optional here (show_url,
      results_notes); the record carries over from the day showing if --record-json is left out.
+  Results of the previous day (Chris, Dec 12): add to the evening load
+        --results-csv results_MMDD.csv --results-json results_MMDD.json
+  -> the Results page (#dar-results) shows that day's results from the same dawn switch:
+     winning top picks highlighted, Blue Ribbon winners marked with a blue ribbon, $2 payouts, no odds.
   Morning run, after each scratch pull that changes something:
     python3 tools/write_today.py --in day.json [--fullcard-csv fullcard_MMDD_scr.csv] --push
   -> rewrites "day" in place (same date required); publish_at and "previous" stay.
@@ -67,6 +71,52 @@ def fullcard_rows(path):
     return rows
 
 
+def _f(r, *keys):
+    for k in keys:
+        v = (r.get(k) or "").strip()
+        if v:
+            return v
+    return ""
+
+
+def _money(v):
+    v = v.replace("$", "").replace(",", "").strip()
+    try:
+        return f"${float(v):,.2f}" if v else ""
+    except ValueError:
+        return ""
+
+
+def results_from(csv_path, json_path=None):
+    """Previous day's results. CSV: one row per race (track, race, post, our top pick, is_blue,
+    its finish, won 1/0, winner, $2 win/place/show payouts). Final odds are never published."""
+    rows = []
+    for r in csv.DictReader(open(csv_path, newline="")):
+        if not _f(r, "track"):
+            continue
+        num, name = _f(r, "a_num", "top_num"), _f(r, "a_name", "top_name")
+        wnum, wname = _f(r, "winner_num"), _f(r, "winner", "winner_name")
+        fin = _f(r, "a_finish", "finish", "top_finish")
+        won = _f(r, "a_won", "won", "top_won").upper() in ("1", "Y", "YES", "TRUE")
+        rows.append({
+            "track": _f(r, "track"), "race": int(float(_f(r, "race"))), "post": _f(r, "post", "post_et"),
+            "top": (f"#{num} " if num else "") + name,
+            "blue": _f(r, "is_blue").upper() in ("Y", "YES", "TRUE", "1"),
+            "finish": fin, "won": won,
+            "winner": (f"#{wnum} " if wnum and not wname.startswith("#") else "") + wname,
+            "win": _money(_f(r, "win", "win_pay", "win_payout", "win_2")),
+            "place": _money(_f(r, "place", "place_pay", "place_payout", "place_2")),
+            "show": _money(_f(r, "show", "show_pay", "show_payout", "show_2")),
+            "note": _f(r, "note", "status"),
+        })
+    res = {"rows": rows}
+    if json_path:
+        res["summary"] = json.load(open(json_path))
+    if any(k in json.dumps(res).lower() for k in ('"odds', "final_odds", '"cover')):
+        sys.exit("results carry odds or cover data: neither is published")
+    return res
+
+
 def record_from(path):
     t = json.load(open(path))
     live = t["live_blue_record_since_2026_10_25"]
@@ -98,7 +148,8 @@ def check(d):
         sys.exit("cover data found: covers are never published")
     if d.get("no_picks") and d["selections"]:
         sys.exit("a no-picks day cannot carry selections")
-    if datetime.date.fromisoformat(d["date"]) < REAL_FROM and not d.get("sample") and not d.get("no_picks"):
+    if (datetime.date.fromisoformat(d["date"]) < REAL_FROM and not d.get("sample") and not d.get("no_picks")
+            and not d.get("preview")):
         sys.exit("Cards before Dec 31, 2026 may only be published as samples (\"sample\": true).")
 
 
@@ -113,6 +164,11 @@ def main():
     ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-31T11:42:00Z); 'now' to switch at once")
     ap.add_argument("--fullcard-csv")
     ap.add_argument("--record-json")
+    ap.add_argument("--results-csv", help="previous day's results, one row per race")
+    ap.add_argument("--results-json", help="previous day's summary (optional)")
+    ap.add_argument("--results-date", help="date of the results, YYYY-MM-DD (default: the day before the card)")
+    ap.add_argument("--allow-early", action="store_true",
+                    help="Chris asked to publish a real pre-launch day for review (skips the Dec 31 sample rule)")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
 
@@ -132,6 +188,8 @@ def main():
     if a.sample:
         day["sample"] = True
         day.setdefault("status_line", "Sample data for testing. Not today's real card.")
+    if a.allow_early:
+        day["preview"] = True
     check(day)
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
     if "day" not in old and old:          # migrate the old one-day format
@@ -144,6 +202,15 @@ def main():
         day["fullcard"] = cur["fullcard"]
         if "fullcard_scratch_note" in day:
             day["fullcard"]["scratch_note"] = day.pop("fullcard_scratch_note")
+    if a.results_csv:
+        res = results_from(a.results_csv, a.results_json)
+        rd = datetime.date.fromisoformat(a.results_date) if a.results_date else \
+            datetime.date.fromisoformat(day["date"]) - datetime.timedelta(days=1)
+        res["date"] = rd.isoformat()
+        res["date_label"] = f"{rd:%A}, {rd:%B} {rd.day}, {rd.year}"
+        day["results"] = res
+    elif cur.get("date") == day["date"] and "results" in cur:
+        day["results"] = cur["results"]
     if a.record_json:
         day["record"], day["totals_line"] = record_from(a.record_json)
     elif a.no_picks:

@@ -2,6 +2,7 @@
    Squarespace Embed (Code Snippet) blocks, one per spot:
      Home, Today box:   <div id="dar-today"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
      Home, record:      <div id="dar-record"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
+     Results page:      <div id="dar-results"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
      Full Cards page:   <div id="dar-fullcard"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
    The script draws whichever of the three spots are on the page.
 
@@ -47,6 +48,16 @@
     '.dtr tr.blue td{background:#1F4E9E;color:#fff;border-bottom:1px solid #173E80}.dtr tr.blue td:first-child{box-shadow:inset 5px 0 0 #E0A226}' +
     '.dtr .ribbon{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#1F4E9E;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:2px 8px 2px 4px;border-radius:999px;margin-left:8px;vertical-align:middle;text-transform:uppercase}' +
     '.dtr .skip{font-size:.8rem;color:#8a7a55;font-style:italic}' +
+    /* Results (Chris, Dec 12): previous day; winning top picks highlighted, Blue Ribbon winners get a blue ribbon; payouts, no odds */
+    '.dtr .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 0 22px}' +
+    '.dtr .sum .card p{margin:0}.dtr .sum .card.br .big{color:#fff}.dtr .sum .card.br .small{color:#D7E2F5}' +
+    '.dtr tr.won td{background:#FBEBC4;border-bottom:1px solid #f0dca8}.dtr tr.won td:first-child{box-shadow:inset 5px 0 0 #E0A226}' +
+    '.dtr tr.bwon td{background:#1F4E9E;color:#fff;border-bottom:1px solid #173E80}.dtr tr.bwon td:first-child{box-shadow:inset 5px 0 0 #E0A226}' +
+    '.dtr .bwin{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#1F4E9E;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px 2px 4px;border-radius:999px;margin-left:8px;vertical-align:middle}' +
+    '.dtr .btag{display:inline-block;font-size:.68rem;font-weight:700;color:#1F4E9E;border:1px solid #1F4E9E;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.05em}' +
+    '.dtr .pay{white-space:nowrap}.dtr .rt th:nth-child(1){width:9%}.dtr .rt th:nth-child(2){width:33%}.dtr .rt th:nth-child(3){width:10%}.dtr .rt th:nth-child(4){width:24%}' +
+    '.dtr .wonkey{display:inline-block;background:#FBEBC4;border-left:4px solid #E0A226;padding:2px 8px;border-radius:6px;font-weight:700;color:#0F2F35}' +
+    '@media(max-width:560px){.dtr .rt th:nth-child(1){width:12%}.dtr .rt .hide-s{display:none}}' +
     /* Record */
     '.dtr .rec{display:flex;gap:32px;align-items:center}.dtr .rec>div{flex:1}' +
     '.dtr .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}' +
@@ -99,7 +110,8 @@
       '<p class="upd">' + (d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>' +
       '<p class="brhead">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + ' &middot; ' + (sel.length || 'none') + ' today</p>' +
       '<div class="grid">' + (sel.length ? '' : '<div class="card"><p class="trk">No Blue Ribbon Selections today</p><p class="meta">' + esc(d.no_selection_note || "We only bet when the numbers say so.") + '</p></div>') + cards.join("") + '</div>' +
-      '<p class="tot">' + (d.totals_line || "") + '<a href="/full-card">See every race on Today\'s Full Cards &rarr;</a></p>' +
+      '<p class="tot">' + (d.totals_line || "") + '<a href="/full-card">See every race on Today\'s Full Cards &rarr;</a>' +
+        (d.results && d.results.rows && d.results.rows.length ? ' &middot; <a href="/results">' + esc(d.results.date_label.split(",")[0]) + '\'s results &rarr;</a>' : '') + '</p>' +
       (res ? '<div class="scr">' + res + '</div>' : '') +
       '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>');
   }
@@ -142,7 +154,50 @@
       '</div></div>');
   }
 
-  var spots = {"dar-today": today, "dar-fullcard": fullcard, "dar-record": record};
+  function ordinal(n) { n = parseInt(n, 10); if (!n) return ""; var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(/[$,]/g, "")); return isNaN(n) ? null : n; }
+  function usd(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function results(el, d) {
+    var R = d.results;
+    if (!R || !R.rows || !R.rows.length) {
+      el.innerHTML = wrap('<h2>Results</h2><div class="card"><p class="trk">No results to show yet</p><p class="meta">' +
+        (d.no_picks ? esc(noPicksText(d)) : 'Results from our last race day are posted here each morning with the new picks.') + '</p></div>');
+      return;
+    }
+    var rows = R.rows, S = R.summary || {};
+    var blue = rows.filter(function (r) { return r.blue; }), bw = blue.filter(function (r) { return r.won; });
+    var tw = rows.filter(function (r) { return r.won; }).length;
+    var itm = rows.filter(function (r) { var f = parseInt(r.finish, 10); return f >= 1 && f <= 3; }).length;
+    var bwins = S.blue_wins != null ? S.blue_wins : bw.length, bbets = S.blue_bets != null ? S.blue_bets : blue.length;
+    var prof = num(S.blue_net_usd != null ? S.blue_net_usd : (S.blue_profit != null ? S.blue_profit : S.blue_net));
+    var twins = S.top_wins != null ? S.top_wins : tw, titm = S.top_itm != null ? S.top_itm : itm, races = S.races != null ? S.races : rows.length;
+    var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
+      '<p class="date">' + esc(R.date_label) + '</p><h2>Results</h2>' +
+      '<div class="sum">' +
+      '<div class="card br"><p class="trk">' + ROS + 'Blue Ribbon</p><p class="big">' + esc(bwins) + ' of ' + esc(bbets) + '</p><p class="small">won' +
+        (prof != null ? ' &middot; ' + usd(prof) + ' on flat $2 bets' : '') + '</p></div>' +
+      '<div class="card"><p class="trk">Top picks</p><p class="big">' + esc(twins) + ' of ' + esc(races) + '</p><p class="small">won &middot; ' + esc(titm) + ' finished in the money</p></div>' +
+      '</div>' +
+      '<p class="legend"><span class="wonkey">Highlighted</span> = Birdie\'s top pick won. <span class="key">' + ROS_S + 'Blue Ribbon winner</span> = a Blue Ribbon Selection won. Payouts are for a $2 bet on the race winner.</p>';
+    var byTrack = {}, order = [];
+    rows.forEach(function (r) { if (!byTrack[r.track]) { byTrack[r.track] = []; order.push(r.track); } byTrack[r.track].push(r); });
+    order.sort();
+    order.forEach(function (t) {
+      var body = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
+        var cls = r.won ? (r.blue ? 'bwon' : 'won') : '';
+        var badge = r.blue ? (r.won ? '<span class="bwin">' + ROS_S + 'Blue Ribbon winner</span>' : '<span class="btag">Blue Ribbon</span>') : '';
+        var fin = r.note && !r.finish ? esc(r.note) : (r.won ? 'Won' : esc(ordinal(r.finish) || '&ndash;'));
+        return '<tr class="' + cls + '"><td>R' + esc(r.race) + '</td><td><b>' + esc(r.top) + '</b>' + badge + '</td><td>' + fin + '</td><td>' + esc(r.winner) +
+          '</td><td class="pay">' + esc(r.win) + '</td><td class="pay hide-s">' + esc(r.place) + '</td><td class="pay hide-s">' + esc(r.show) + '</td></tr>';
+      }).join("");
+      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table class="rt"><tr><th>Race</th><th>Birdie\'s top pick</th><th>Finish</th><th>Winner</th><th>Win</th><th class="hide-s">Place</th><th class="hide-s">Show</th></tr>' + body + '</table></div>';
+    });
+    html += '<p class="small">Payouts are the official $2 mutuel prices for the race winner. Entertainment only. 21+. Gambling problem? Call 1-800-GAMBLER.</p>';
+    el.innerHTML = wrap(html);
+  }
+
+  var spots = {"dar-today": today, "dar-fullcard": fullcard, "dar-record": record, "dar-results": results};
   function draw(data) {
     last = data;
     var d = pick(data, Date.now());
