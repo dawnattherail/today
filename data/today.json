@@ -27,6 +27,7 @@
      "post": "11:40 AM",
      "top": "#6 Atlantic Beach",
      "second": "#7 Camber",
+     "third": "#3 About and Around",
      "blue": false,
      "skip": ""
     },
@@ -36,6 +37,7 @@
      "post": "12:10 PM",
      "top": "#5 Repentless",
      "second": "#7 Doubting Thomas",
+     "third": "#3 Blazing Tiger",
      "blue": false,
      "skip": ""
     },
@@ -45,6 +47,7 @@
      "post": "12:39 PM",
      "top": "#2 Boat's a Rockin",
      "second": "#9 Nantz",
+     "third": "#3 Gunner Bay",
      "blue": false,
      "skip": ""
     },
@@ -54,6 +57,7 @@
      "post": "1:08 PM",
      "top": "#7 Yuquot",
      "second": "#2 Zomoroda",
+     "third": "#5 Storm Diva",
      "blue": false,
      "skip": ""
     },
@@ -63,6 +67,7 @@
      "post": "1:38 PM",
      "top": "#6 Baseball Lady",
      "second": "#3 City Blocks",
+     "third": "#7 Charlottesuniverse",
      "blue": false,
      "skip": ""
     },
@@ -72,6 +77,7 @@
      "post": "2:08 PM",
      "top": "#10 Le Gris",
      "second": "#2 Fuerteventura",
+     "third": "#6 Clear Conscience",
      "blue": true,
      "skip": ""
     },
@@ -81,6 +87,7 @@
      "post": "2:38 PM",
      "top": "#8 Lake Ariel",
      "second": "#11 Amira's Star",
+     "third": "#2 Lady Madeleine",
      "blue": false,
      "skip": ""
     },
@@ -90,6 +97,7 @@
      "post": "3:09 PM",
      "top": "#2 Raging Bloom",
      "second": "#11 Mermaid",
+     "third": "#12 Margarita Molly",
      "blue": false,
      "skip": ""
     },
@@ -99,6 +107,7 @@
      "post": "3:40 PM",
      "top": "#8 Pandagate",
      "second": "#5 McCullough",
+     "third": "#7 Mutaawid",
      "blue": false,
      "skip": ""
     },
@@ -108,6 +117,7 @@
      "post": "4:10 PM",
      "top": "#8 Kyle's Mom",
      "second": "#6 Racing Colors",
+     "third": "#2 Love Knicks Hart",
      "blue": false,
      "skip": ""
     },
@@ -117,6 +127,7 @@
      "post": "1:45 PM",
      "top": "#7 Rebel Moon",
      "second": "#4 Publicity",
+     "third": "#1 Mr. Sensei",
      "blue": false,
      "skip": ""
     },
@@ -126,6 +137,7 @@
      "post": "2:15 PM",
      "top": "#2 Star Heiress",
      "second": "#5 Wicked But Royal",
+     "third": "#4 Golden Mist",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -135,6 +147,7 @@
      "post": "2:45 PM",
      "top": "#1 Soap Note",
      "second": "#4 Dragon D' Oro",
+     "third": "#7 Five for Four",
      "blue": false,
      "skip": ""
     },
@@ -144,6 +157,7 @@
      "post": "3:15 PM",
      "top": "#1 Melissa Gale",
      "second": "#4 Cairo Empress",
+     "third": "#8 Rozina Nell",
      "blue": false,
      "skip": ""
     },
@@ -153,6 +167,7 @@
      "post": "3:45 PM",
      "top": "#2 Stephs Factor",
      "second": "#9 She's a Beauty",
+     "third": "#8 Of Course",
      "blue": false,
      "skip": ""
     },
@@ -162,6 +177,7 @@
      "post": "4:15 PM",
      "top": "#7 Thrill Seeker",
      "second": "#4 Miss Super Mo",
+     "third": "#1 Sacred Saint",
      "blue": false,
      "skip": ""
     },
@@ -171,6 +187,7 @@
      "post": "4:45 PM",
      "top": "#10 Collective Beauty",
      "second": "#1 Pop Art",
+     "third": "#8 Lady Iva",
      "blue": false,
      "skip": ""
     },
@@ -180,6 +197,7 @@
      "post": "5:15 PM",
      "top": "#1 Depencier",
      "second": "#2 Clear Fork",
+     "third": "#9 Street Wisdom",
      "blue": false,
      "skip": ""
     },
@@ -189,6 +207,7 @@
      "post": "12:20 PM",
      "top": "#6 Authentic Guitar",
      "second": "#7 Ticket to Ride",
+     "third": "#4 The Coromoto",
      "blue": false,
      "skip": ""
     },
@@ -198,6 +217,7 @@
      "post": "12:49 PM",
      "top": "#4 Nasti Z",
      "second": "#6 Wild Night",
+     "third": "#1 Parlaypauline",
      "blue": false,
      "skip": ""
     },
@@ -207,6 +227,7 @@
      "post": "1:19 PM",
      "top": "#2 Empress New Groove",
      "second": "#6 Grand Bella",
+     "third": "#4 Amasia",
      "blue": false,
      "skip": ""
     },
@@ -216,6 +237,7 @@
      "post": "1:49 PM",
      "top": "#1 American Reign",
      "second": "#3 To Joann",
+     "third": "#5 Demere Road",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -225,6 +247,7 @@
      "post": "2:18 PM",
      "top": "#5 Captain Karter",
      "second": "#6 Cederberg",
+     "third": "#2 E Z Shopping",
      "blue": false,
      "skip": ""
     },
@@ -234,6 +257,7 @@
      "post": "2:48 PM",
      "top": "#7 Ford Roadster",
      "second": "#2 Furious Agenda",
+     "third": "#3 King Manolete",
      "blue": false,
      "skip": ""
     },
@@ -243,6 +267,7 @@
      "post": "3:18 PM",
      "top": "#1 Eileen's a Warrior",
      "second": "#7 Striking Finale",
+     "third": "#2 Rogue Runner",
      "blue": false,
      "skip": ""
     },
@@ -252,6 +277,7 @@
      "post": "3:48 PM",
      "top": "#6 Jalapeno",
      "second": "#2 Noble J",
+     "third": "#5 Jackson Hole",
      "blue": false,
      "skip": ""
     },
@@ -261,6 +287,7 @@
      "post": "4:18 PM",
      "top": "#8 Stock Rising",
      "second": "#9 Travelin",
+     "third": "#6 Silent Warrior",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -270,6 +297,7 @@
      "post": "2:30 PM",
      "top": "#4 Busy Making Munny",
      "second": "#2 Baby Needs Shoes",
+     "third": "#5 Stardialed",
      "blue": false,
      "skip": ""
     },
@@ -279,6 +307,7 @@
      "post": "3:05 PM",
      "top": "#7 Jade's Most Wanted",
      "second": "#3 Chosen Tribute",
+     "third": "#5 Go Holiday",
      "blue": false,
      "skip": ""
     },
@@ -288,6 +317,7 @@
      "post": "3:35 PM",
      "top": "#7 Billie Holiday",
      "second": "#4 Clubhouse Bride",
+     "third": "#5 Issa Court",
      "blue": false,
      "skip": ""
     },
@@ -297,6 +327,7 @@
      "post": "4:05 PM",
      "top": "#4 Nomorebuttafingers",
      "second": "#1 Hard Workin Man",
+     "third": "#3 Cigar and Espresso",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -306,6 +337,7 @@
      "post": "4:35 PM",
      "top": "#5 Harney Lane",
      "second": "#8 Toulouse Detrac",
+     "third": "#7 Creme de Menthe",
      "blue": false,
      "skip": ""
     },
@@ -315,6 +347,7 @@
      "post": "5:05 PM",
      "top": "#4 Debby's Gal",
      "second": "#8 Zuraya",
+     "third": "#6 Magic Wind",
      "blue": false,
      "skip": ""
     },
@@ -324,6 +357,7 @@
      "post": "5:35 PM",
      "top": "#3 Swift Appeal",
      "second": "#12 Pete Rose",
+     "third": "#10 Marine Rings",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -333,6 +367,7 @@
      "post": "6:05 PM",
      "top": "#7 Dirty Words",
      "second": "#3 Harcyn",
+     "third": "#4 Jaguar Jon",
      "blue": false,
      "skip": ""
     },
@@ -342,6 +377,7 @@
      "post": "6:35 PM",
      "top": "#5 Morning Glass",
      "second": "#6 Smugglers Isle",
+     "third": "#1 Upper Crust",
      "blue": false,
      "skip": ""
     },
@@ -351,6 +387,7 @@
      "post": "7:05 PM",
      "top": "#7 Five O Cocktail",
      "second": "#6 Danzingwith Maxine",
+     "third": "#1 Pavel Is Appealing",
      "blue": false,
      "skip": ""
     },
@@ -360,6 +397,7 @@
      "post": "7:35 PM",
      "top": "#8 Cupid Cowboy",
      "second": "#1 D's Four Thumbs Up",
+     "third": "#11 Chiseled in Stone",
      "blue": false,
      "skip": ""
     },
@@ -369,6 +407,7 @@
      "post": "1:30 PM",
      "top": "#4 Irish Guard",
      "second": "#1 Greystar",
+     "third": "#6 Holy Dancer",
      "blue": false,
      "skip": ""
     },
@@ -378,6 +417,7 @@
      "post": "1:58 PM",
      "top": "#2 Prateen",
      "second": "#3 Rigged",
+     "third": "#5 Choctaw Max",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -387,6 +427,7 @@
      "post": "2:28 PM",
      "top": "#1 Lobby Rendezvous",
      "second": "#7 Mustang Lady",
+     "third": "#6 Photogenic",
      "blue": false,
      "skip": ""
     },
@@ -396,6 +437,7 @@
      "post": "2:58 PM",
      "top": "#4 Rerally",
      "second": "#2 Forza Azzurri",
+     "third": "#3 Hot Gunner",
      "blue": false,
      "skip": ""
     },
@@ -405,6 +447,7 @@
      "post": "3:28 PM",
      "top": "#8 Happy Tears",
      "second": "#6 W W Nolan",
+     "third": "#2 Eleven Bravo",
      "blue": false,
      "skip": ""
     },
@@ -414,6 +457,7 @@
      "post": "3:58 PM",
      "top": "#7 Opus Uno",
      "second": "#8 Poppa Echo",
+     "third": "#3 Omero",
      "blue": false,
      "skip": ""
     },
@@ -423,6 +467,7 @@
      "post": "4:28 PM",
      "top": "#9 Greatest Blaze",
      "second": "#4 Upside Out",
+     "third": "#8 Avie Mo",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -432,6 +477,7 @@
      "post": "4:58 PM",
      "top": "#2 Dont Worry Bout It",
      "second": "#7 Brightwater",
+     "third": "#9 Lack of Riesling",
      "blue": false,
      "skip": ""
     },
@@ -441,6 +487,7 @@
      "post": "5:26 PM",
      "top": "#6 The Warden",
      "second": "#4 Nothing Personal",
+     "third": "#3 Caribbean Dream",
      "blue": false,
      "skip": ""
     },
@@ -450,6 +497,7 @@
      "post": "5:54 PM",
      "top": "#2 Jets Rio",
      "second": "#1 Moneymilitia",
+     "third": "#3 Maginnesontap",
      "blue": false,
      "skip": ""
     }

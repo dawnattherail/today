@@ -128,14 +128,14 @@
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' +
-      '<p class="legend">Birdie\'s top pick and second choice in every race we cover. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
+      '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
         return '<tr class="' + (r.blue ? 'blue' : '') + '"><td>R' + esc(r.race) + '</td><td>' + esc(r.post) + '</td><td><b>' + esc(r.top) + '</b>' +
           (r.blue ? '<span class="ribbon">' + ROS_S + 'Blue Ribbon</span>' : '') +
-          (r.skip ? '<div class="skip">No Blue Ribbon Selection in this race: ' + esc(r.skip) + '</div>' : '') + '</td><td>' + esc(r.second || '') + '</td></tr>';
+          (r.skip ? '<div class="skip">No Blue Ribbon Selection in this race: ' + esc(r.skip) + '</div>' : '') + '</td><td>' + esc(r.second || '') + '</td><td>' + esc(r.third || '') + '</td></tr>';
       }).join("");
-      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>Top pick</th><th>Second</th></tr>' + rows + '</table></div>';
+      html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>A</th><th>B</th><th>C</th></tr>' + rows + '</table></div>';
     });
     if (!order.length) html += '<p>No races today.</p>';
     html += '<p class="scr"><b>Scratches:</b> ' + (fc.scratch_note || "Scratches are marked here after each track's scratch check.") + '</p>';
