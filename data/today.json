@@ -1,6 +1,470 @@
 {
- "publish_at": "2026-12-13T02:02:44Z",
+ "publish_at": "2026-12-31T11:42:00Z",
  "day": {
+  "date": "2026-12-31",
+  "date_label": "Thursday, December 31, 2026",
+  "phase": "night",
+  "updated": "6:02 PM ET",
+  "selections": [
+   {
+    "track": "Gulfstream",
+    "race": 3,
+    "post": "1:18 PM ET",
+    "horse": "#3 Cuddy's Lucky",
+    "status": "pre"
+   },
+   {
+    "track": "Fair Grounds",
+    "race": 4,
+    "post": "3:15 PM ET",
+    "horse": "#2 Private Desire",
+    "status": "pre"
+   }
+  ],
+  "scratch_notes": [],
+  "results_notes": [
+   "<b>Wednesday's Blue Ribbon result:</b> Starship Daytona ran 5th in Tampa Bay Race 4."
+  ],
+  "fullcard": {
+   "rows": [
+    {
+     "track": "Belmont",
+     "race": 1,
+     "post": "11:40 AM",
+     "top": "#2 George St.",
+     "second": "#9 Diamond Juan",
+     "third": "#3 Cybertapping",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 2,
+     "post": "12:10 PM",
+     "top": "#4 Job",
+     "second": "#2 Angelic Angel",
+     "third": "#1 Girvinite",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Belmont",
+     "race": 3,
+     "post": "12:39 PM",
+     "top": "#7 Osbourne",
+     "second": "#1 Breslau",
+     "third": "#2 Twenty Four Mamba",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 4,
+     "post": "1:08 PM",
+     "top": "#1 Mysticious",
+     "second": "#5 Honey Honey",
+     "third": "#10 Ready Set Roll",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Belmont",
+     "race": 5,
+     "post": "1:38 PM",
+     "top": "#3 Moonlight Gal",
+     "second": "#15 Ur Desire",
+     "third": "#7 Can't Fool Me",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 6,
+     "post": "2:08 PM",
+     "top": "#4 Old Time Rocknroll",
+     "second": "#2 Wall Street Mogul",
+     "third": "#1 Oasis Beacon",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 7,
+     "post": "2:38 PM",
+     "top": "#10 Come Full Circle",
+     "second": "#6 Twohonestmischief",
+     "third": "#15 Sequential",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 8,
+     "post": "3:09 PM",
+     "top": "#10 Papa Yo",
+     "second": "#5 Kid Cairo",
+     "third": "#8 Magnanimous Max",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 9,
+     "post": "3:40 PM",
+     "top": "#13 Midtown Lights",
+     "second": "#8 Boxed Wine",
+     "third": "#2 Prime Connection",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 10,
+     "post": "4:10 PM",
+     "top": "#4 Tap to Mischief",
+     "second": "#14 No Compromise",
+     "third": "#6 Paraclete",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 1,
+     "post": "1:45 PM",
+     "top": "#6 Flawless Beast",
+     "second": "#3 Dixie Hex",
+     "third": "#4 Graceful Standard",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 2,
+     "post": "2:15 PM",
+     "top": "#2 I Want Her",
+     "second": "#4 Hot Body",
+     "third": "#5 Racheli",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 3,
+     "post": "2:45 PM",
+     "top": "#4 Myiyla",
+     "second": "#7 Laythatpistoldown",
+     "third": "#5 Look At Me Nah",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 4,
+     "post": "3:15 PM",
+     "top": "#2 Private Desire",
+     "second": "#7 Caldo Candy",
+     "third": "#4 Mr McGregor",
+     "blue": true,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 5,
+     "post": "3:45 PM",
+     "top": "#6 American Reign",
+     "second": "#7 Mariner",
+     "third": "#3 Mega Fame",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 6,
+     "post": "4:15 PM",
+     "top": "#10 Warrior's Flight",
+     "second": "#2 Golden Mojo",
+     "third": "#9 Pistol Petey",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 7,
+     "post": "4:45 PM",
+     "top": "#6 Jozempic",
+     "second": "#5 Gallivant",
+     "third": "#1 Towner Too",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 8,
+     "post": "5:15 PM",
+     "top": "#7 Theismann",
+     "second": "#6 Tough Little Nut",
+     "third": "#3 Breakaway",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 9,
+     "post": "5:45 PM",
+     "top": "#9 Strange Arrange",
+     "second": "#4 Backfire",
+     "third": "#6 Dazzlemesilver",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 1,
+     "post": "12:20 PM",
+     "top": "#8 Empress Ruler",
+     "second": "#3 R Nashvegas",
+     "third": "#4 Sayitatleast Twice",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Gulfstream",
+     "race": 2,
+     "post": "12:49 PM",
+     "top": "#3 La Dolce Vita",
+     "second": "#5 Flowko",
+     "third": "#4 Sugar Doll",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 3,
+     "post": "1:18 PM",
+     "top": "#3 Cuddy's Lucky",
+     "second": "#7 Marilyn's Mate",
+     "third": "#1 La Reine Guerriere",
+     "blue": true,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 4,
+     "post": "1:47 PM",
+     "top": "#1 Khozy Me Up",
+     "second": "#6 Musical Power",
+     "third": "#5 Elsie's Smile",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 5,
+     "post": "2:17 PM",
+     "top": "#4 Coralline",
+     "second": "#3 Southern Kiss",
+     "third": "#11 Breaker",
+     "blue": false,
+     "skip": "2+ first-time starters"
+    },
+    {
+     "track": "Gulfstream",
+     "race": 6,
+     "post": "2:47 PM",
+     "top": "#7 Slew Diva",
+     "second": "#3 You Be the Judge",
+     "third": "#2 Brenna",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 7,
+     "post": "3:18 PM",
+     "top": "#7 Raydar Control",
+     "second": "#5 Banneker",
+     "third": "#2 Swirvin",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 8,
+     "post": "3:49 PM",
+     "top": "#1 Thought Control",
+     "second": "#7 Quereme Pass",
+     "third": "#5 General Bradley",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 9,
+     "post": "4:19 PM",
+     "top": "#1 Chatter",
+     "second": "#8 Kerry's Kiss",
+     "third": "#5 Atarah",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 10,
+     "post": "4:49 PM",
+     "top": "#7 Outer Harbor",
+     "second": "#5 Portixol",
+     "third": "#6 Jackie Blue",
+     "blue": false,
+     "skip": ""
+    }
+   ],
+   "scratch_note": ""
+  },
+  "results": {
+   "rows": [
+    {
+     "track": "Tampa Bay",
+     "race": 1,
+     "post": "12:25 PM",
+     "top": "#4 Golden Joshua",
+     "blue": false,
+     "finish": "2",
+     "won": false,
+     "winner": "#1 Agui",
+     "win": "$8.20",
+     "place": "$3.20",
+     "show": "$3.60",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 2,
+     "post": "12:55 PM",
+     "top": "#6 Tallmar",
+     "blue": false,
+     "finish": "6",
+     "won": false,
+     "winner": "#5 Naughty Rascal",
+     "win": "$6.20",
+     "place": "$3.20",
+     "show": "$2.80",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 3,
+     "post": "1:32 PM",
+     "top": "#8 Public Knowledge",
+     "blue": false,
+     "finish": "1",
+     "won": true,
+     "winner": "#8 Public Knowledge",
+     "win": "$3.40",
+     "place": "$2.60",
+     "show": "$2.20",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 4,
+     "post": "2:02 PM",
+     "top": "#5 Starship Daytona",
+     "blue": true,
+     "finish": "5",
+     "won": false,
+     "winner": "#4 The Beaster Bunny",
+     "win": "$5.00",
+     "place": "$3.00",
+     "show": "$2.20",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 5,
+     "post": "2:32 PM",
+     "top": "#9 Mr Rigatoni",
+     "blue": false,
+     "finish": "4",
+     "won": false,
+     "winner": "#7 Hard to Say No",
+     "win": "$4.40",
+     "place": "$3.40",
+     "show": "$2.40",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 6,
+     "post": "3:02 PM",
+     "top": "#3 Raging Fury",
+     "blue": false,
+     "finish": "2",
+     "won": false,
+     "winner": "#6 Baxter",
+     "win": "$6.40",
+     "place": "$2.80",
+     "show": "$2.20",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 7,
+     "post": "3:32 PM",
+     "top": "#8 Instability",
+     "blue": false,
+     "finish": "2",
+     "won": false,
+     "winner": "#9 Brooklyn Styles",
+     "win": "$11.00",
+     "place": "$3.40",
+     "show": "$2.40",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 8,
+     "post": "4:02 PM",
+     "top": "#5 Kaz Sweet Heist",
+     "blue": false,
+     "finish": "3",
+     "won": false,
+     "winner": "#2 Knox",
+     "win": "$12.00",
+     "place": "$5.00",
+     "show": "$3.60",
+     "note": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 9,
+     "post": "4:40 PM",
+     "top": "#6 Outlaw Country",
+     "blue": false,
+     "finish": "",
+     "won": false,
+     "winner": "#4 Jamalamadingdong",
+     "win": "$3.20",
+     "place": "$2.20",
+     "show": "$2.10",
+     "note": "top selection scratched"
+    }
+   ],
+   "summary": {
+    "date": "2026-12-30",
+    "blue_wins": 0,
+    "blue_bets": 1,
+    "blue_net_usd": -2.0,
+    "top_wins": 1,
+    "top_itm": 5,
+    "top_starts": 8,
+    "races": 9,
+    "basis": "flat $2 win bets on Blue Ribbon Selections"
+   },
+   "date": "2026-12-30",
+   "date_label": "Wednesday, December 30, 2026"
+  }
+ },
+ "previous": {
   "date": "2026-12-13",
   "date_label": "Sunday, December 13, 2026",
   "phase": "night",
@@ -1368,28 +1832,6 @@
    "wins": 25,
    "back_per_2": "$3.25",
    "net": "$99.04"
-  },
-  "totals_line": "<b>Birdie&#x27;s top pick in every race since Oct 25:</b> 609 races, 176 winners (28.9%). Through Nov 27. "
- },
- "previous": {
-  "date": "2026-12-07",
-  "date_label": "Monday, December 7, 2026",
-  "phase": "night",
-  "selections": [],
-  "no_picks": true,
-  "picks_back": "Wednesday, Dec 9",
-  "fullcard": {
-   "rows": [],
-   "scratch_note": ""
-  },
-  "sample": true,
-  "status_line": "Sample data for testing. Not today's real card.",
-  "record": {
-   "through": "Nov 27",
-   "bets": 66,
-   "wins": 21,
-   "back_per_2": "$3.23",
-   "net": "$81.16"
   },
   "totals_line": "<b>Birdie&#x27;s top pick in every race since Oct 25:</b> 609 races, 176 winners (28.9%). Through Nov 27. "
  }
