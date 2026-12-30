@@ -145,7 +145,7 @@ def public_record_from(path):
            "pct": f"{b['pct']:.2f}"}
     tt = datetime.date.fromisoformat(tp["through"])
     totals = (f"<b>Our Blue Ribbon record:</b> {b['selections']} selections, {b['winners']} winners, a {b['pct']:.2f} percent "
-              f"return on $2 wagers. <b>Birdie&#x27;s top pick in every race:</b> {tp['races']} races, {tp['winners']} winners "
+              f"return on $2 wagers. <b>Birdie&#x27;s top pick in every race:</b> {tp['races']:,} races, {tp['winners']:,} winners "
               f"({tp['win_pct']}%). Through {tt:%b} {tt.day}. ")
     return rec, totals
 
