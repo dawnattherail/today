@@ -72,6 +72,7 @@
   /* Which day to show: "day" once publish_at has passed, otherwise "previous". */
   function pick(data, now) {
     if (!data.day) return data;                       /* old one-day format */
+    if (/[?&]preview=1/.test(location.search)) return data.day;   /* rehearsal: see the new day before dawn */
     var at = data.publish_at ? Date.parse(data.publish_at) : 0;
     if (!at || now >= at || !data.previous) return data.day;
     return data.previous;
