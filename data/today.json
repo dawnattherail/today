@@ -462,7 +462,14 @@
    },
    "date": "2026-12-30",
    "date_label": "Wednesday, December 30, 2026"
-  }
+  },
+  "record": {
+   "through": "Dec 30",
+   "selections": 234,
+   "winners": 69,
+   "pct": "44.38"
+  },
+  "totals_line": "<b>Our Blue Ribbon record:</b> 234 selections, 69 winners, a 44.38 percent return on $2 wagers. <b>Birdie&#x27;s top pick in every race:</b> 3293 races, 962 winners (29.2%). Through Dec 30. "
  },
  "previous": {
   "date": "2026-12-13",
