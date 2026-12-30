@@ -134,6 +134,22 @@ def record_from(path):
     return rec, totals
 
 
+def public_record_from(path):
+    """Official public record (Chris, Dec 30): Blue Ribbon and top selections cover the same three periods.
+    File: {"blue": {"selections","winners","pct","through"}, "top": {"races","winners","win_pct","through"}}
+    blue comes from railbuild/record.py; top is built by the Evening run."""
+    t = json.load(open(path))
+    b, tp = t["blue"], t["top"]
+    thr = datetime.date.fromisoformat(b["through"])
+    rec = {"through": f"{thr:%b} {thr.day}", "selections": b["selections"], "winners": b["winners"],
+           "pct": f"{b['pct']:.2f}"}
+    tt = datetime.date.fromisoformat(tp["through"])
+    totals = (f"<b>Our Blue Ribbon record:</b> {b['selections']} selections, {b['winners']} winners, a {b['pct']:.2f} percent "
+              f"return on $2 wagers. <b>Birdie&#x27;s top pick in every race:</b> {tp['races']} races, {tp['winners']} winners "
+              f"({tp['win_pct']}%). Through {tt:%b} {tt.day}. ")
+    return rec, totals
+
+
 def check(d):
     for k in REQ:
         if k not in d:
@@ -166,6 +182,7 @@ def main():
     ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-31T11:42:00Z); 'now' to switch at once")
     ap.add_argument("--fullcard-csv")
     ap.add_argument("--record-json")
+    ap.add_argument("--public-record-json", help="official Blue Ribbon + top selection record (same periods); replaces --record-json")
     ap.add_argument("--results-csv", help="previous day's results, one row per race")
     ap.add_argument("--results-json", help="previous day's summary (optional)")
     ap.add_argument("--results-date", help="date of the results, YYYY-MM-DD (default: the day before the card)")
@@ -213,7 +230,9 @@ def main():
         day["results"] = res
     elif cur.get("date") == day["date"] and "results" in cur:
         day["results"] = cur["results"]
-    if a.record_json:
+    if a.public_record_json:
+        day["record"], day["totals_line"] = public_record_from(a.public_record_json)
+    elif a.record_json:
         day["record"], day["totals_line"] = record_from(a.record_json)
     elif a.no_picks:
         for k in ("record", "totals_line"):

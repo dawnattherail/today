@@ -144,6 +144,17 @@
 
   function record(el, d) {
     var r = d.record || {};
+    if (r.selections != null) {   /* official public record (Dec 30): Blue Ribbon Selections, flat $2 */
+      el.innerHTML = wrap('<div class="rec"><div><h2>The record. All of it.</h2>' +
+        '<p>Every Blue Ribbon Selection, winners and losers, posted the day after. No cherry-picking, no "should have had it."</p>' +
+        '<p class="small">Through ' + esc(r.through) + '. Figures use a flat $2 win bet on every selection. Past results are no promise of future results.</p></div>' +
+        '<div class="cards" style="flex:1.4">' +
+        '<div class="card"><p class="big">' + esc(r.selections) + '</p><p class="small">Blue Ribbon Selections</p></div>' +
+        '<div class="card"><p class="big">' + esc(r.winners) + '</p><p class="small">winners</p></div>' +
+        '<div class="card"><p class="big">' + esc(r.pct) + '%</p><p class="small">return on $2 wagers</p></div>' +
+        '</div></div>');
+      return;
+    }
     el.innerHTML = wrap('<div class="rec"><div><h2>The record. All of it.</h2>' +
       '<p>Every pick we bet, winners and losers, posted the day after. No cherry-picking, no "should have had it."</p>' +
       '<p class="small">Every pick posted live since Oct 25, 2026, through ' + esc(r.through) + '. Figures use a flat $2 win bet on every pick.</p></div>' +
