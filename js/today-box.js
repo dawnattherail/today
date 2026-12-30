@@ -78,7 +78,7 @@
   }
 
   function noPicksText(d) {
-    return "No races at our tracks today." + (d.picks_back ? " Picks return " + d.picks_back + "." : "");
+    return "We have no picks today." + (d.picks_back ? " Picks return " + d.picks_back + "." : "");
   }
 
   function today(el, d) {
