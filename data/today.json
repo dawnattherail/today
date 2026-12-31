@@ -3,25 +3,20 @@
  "day": {
   "date": "2026-12-31",
   "date_label": "Thursday, December 31, 2026",
-  "phase": "night",
-  "updated": "6:02 PM ET",
+  "phase": "morning",
+  "updated": "11:26 AM ET",
   "selections": [
    {
     "track": "Gulfstream",
     "race": 3,
     "post": "1:18 PM ET",
     "horse": "#3 Cuddy's Lucky",
-    "status": "pre"
-   },
-   {
-    "track": "Fair Grounds",
-    "race": 4,
-    "post": "3:15 PM ET",
-    "horse": "#2 Private Desire",
-    "status": "pre"
+    "status": "ok"
    }
   ],
-  "scratch_notes": [],
+  "scratch_notes": [
+   "<b>Fair Grounds</b> Race 4: after the morning scratches, Private Desire is no longer a Blue Ribbon Selection."
+  ],
   "results_notes": [
    "<b>Wednesday's Blue Ribbon result:</b> Starship Daytona ran 5th in Tampa Bay Race 4."
   ],
@@ -72,8 +67,8 @@
      "race": 5,
      "post": "1:38 PM",
      "top": "#3 Moonlight Gal",
-     "second": "#15 Ur Desire",
-     "third": "#7 Can't Fool Me",
+     "second": "#7 Can't Fool Me",
+     "third": "#1 Bobby Jean",
      "blue": false,
      "skip": ""
     },
@@ -93,7 +88,7 @@
      "post": "2:38 PM",
      "top": "#10 Come Full Circle",
      "second": "#6 Twohonestmischief",
-     "third": "#15 Sequential",
+     "third": "#5 Determinedfinisher",
      "blue": false,
      "skip": ""
     },
@@ -101,9 +96,9 @@
      "track": "Belmont",
      "race": 8,
      "post": "3:09 PM",
-     "top": "#10 Papa Yo",
-     "second": "#5 Kid Cairo",
-     "third": "#8 Magnanimous Max",
+     "top": "#3 Pay the Piper",
+     "second": "#10 Papa Yo",
+     "third": "#5 Kid Cairo",
      "blue": false,
      "skip": ""
     },
@@ -111,9 +106,9 @@
      "track": "Belmont",
      "race": 9,
      "post": "3:40 PM",
-     "top": "#13 Midtown Lights",
-     "second": "#8 Boxed Wine",
-     "third": "#2 Prime Connection",
+     "top": "#8 Boxed Wine",
+     "second": "#2 Prime Connection",
+     "third": "#1 Keepthedreamalive",
      "blue": false,
      "skip": ""
     },
@@ -122,8 +117,8 @@
      "race": 10,
      "post": "4:10 PM",
      "top": "#4 Tap to Mischief",
-     "second": "#14 No Compromise",
-     "third": "#6 Paraclete",
+     "second": "#6 Paraclete",
+     "third": "#8 Vanderbilt",
      "blue": false,
      "skip": ""
     },
@@ -132,8 +127,8 @@
      "race": 1,
      "post": "1:45 PM",
      "top": "#6 Flawless Beast",
-     "second": "#3 Dixie Hex",
-     "third": "#4 Graceful Standard",
+     "second": "#4 Graceful Standard",
+     "third": "#3 Dixie Hex",
      "blue": false,
      "skip": ""
     },
@@ -161,10 +156,10 @@
      "track": "Fair Grounds",
      "race": 4,
      "post": "3:15 PM",
-     "top": "#2 Private Desire",
-     "second": "#7 Caldo Candy",
+     "top": "#7 Caldo Candy",
+     "second": "#2 Private Desire",
      "third": "#4 Mr McGregor",
-     "blue": true,
+     "blue": false,
      "skip": ""
     },
     {
@@ -202,8 +197,8 @@
      "race": 8,
      "post": "5:15 PM",
      "top": "#7 Theismann",
-     "second": "#6 Tough Little Nut",
-     "third": "#3 Breakaway",
+     "second": "#3 Breakaway",
+     "third": "#6 Tough Little Nut",
      "blue": false,
      "skip": ""
     },
@@ -213,7 +208,7 @@
      "post": "5:45 PM",
      "top": "#9 Strange Arrange",
      "second": "#4 Backfire",
-     "third": "#6 Dazzlemesilver",
+     "third": "#1 Steppin Silver",
      "blue": false,
      "skip": ""
     },
@@ -222,10 +217,10 @@
      "race": 1,
      "post": "12:20 PM",
      "top": "#8 Empress Ruler",
-     "second": "#3 R Nashvegas",
-     "third": "#4 Sayitatleast Twice",
+     "second": "#4 Sayitatleast Twice",
+     "third": "#3 R Nashvegas",
      "blue": false,
-     "skip": "2+ first-time starters"
+     "skip": ""
     },
     {
      "track": "Gulfstream",
@@ -233,17 +228,17 @@
      "post": "12:49 PM",
      "top": "#3 La Dolce Vita",
      "second": "#5 Flowko",
-     "third": "#4 Sugar Doll",
+     "third": "#2 Alpenglow",
      "blue": false,
-     "skip": ""
+     "skip": "race voided (off turf / scratched)"
     },
     {
      "track": "Gulfstream",
      "race": 3,
      "post": "1:18 PM",
      "top": "#3 Cuddy's Lucky",
-     "second": "#7 Marilyn's Mate",
-     "third": "#1 La Reine Guerriere",
+     "second": "#1 La Reine Guerriere",
+     "third": "",
      "blue": true,
      "skip": ""
     },
@@ -261,9 +256,9 @@
      "track": "Gulfstream",
      "race": 5,
      "post": "2:17 PM",
-     "top": "#4 Coralline",
-     "second": "#3 Southern Kiss",
-     "third": "#11 Breaker",
+     "top": "#3 Southern Kiss",
+     "second": "#11 Breaker",
+     "third": "#2 Don'tcallmehoney",
      "blue": false,
      "skip": "2+ first-time starters"
     },
@@ -292,17 +287,17 @@
      "race": 8,
      "post": "3:49 PM",
      "top": "#1 Thought Control",
-     "second": "#7 Quereme Pass",
-     "third": "#5 General Bradley",
+     "second": "#6 Zakinthos",
+     "third": "#2 Test Factor",
      "blue": false,
-     "skip": ""
+     "skip": "race voided (off turf / scratched)"
     },
     {
      "track": "Gulfstream",
      "race": 9,
      "post": "4:19 PM",
-     "top": "#1 Chatter",
-     "second": "#8 Kerry's Kiss",
+     "top": "#8 Kerry's Kiss",
+     "second": "#1 Chatter",
      "third": "#5 Atarah",
      "blue": false,
      "skip": ""
@@ -315,10 +310,10 @@
      "second": "#5 Portixol",
      "third": "#6 Jackie Blue",
      "blue": false,
-     "skip": ""
+     "skip": "race voided (off turf / scratched)"
     }
    ],
-   "scratch_note": ""
+   "scratch_note": "Morning scratches are in. Gulfstream Races 2, 5, 8 and 10 moved off the turf to the all weather track."
   },
   "results": {
    "rows": [
