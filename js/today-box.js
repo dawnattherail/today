@@ -11,8 +11,11 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
    "publish_at" = Fort Lauderdale civil dawn (UTC). Until that moment visitors keep seeing
    "previous"; from that moment they see "day". Scratch updates rewrite "day" in place.
 
-   Rules (Chris): one same-size box per Blue Ribbon Selection, even from the same track; the
-   Play the episode box is one grid cell, same size; scratched selections leave the grid and
+   Home buttons (Chris, Jan 1 2027): four same-size buttons in one row (two by two on phones):
+   Blue Ribbon Selections (jumps to the boxes below), the show, today's full cards, last results.
+
+   Rules (Chris): one same-size box per Blue Ribbon Selection, even from the same track, the same
+   size as the four buttons; scratched selections leave the grid and
    appear only in the Scratches line. Covers are never shown. Money is on a flat $2 basis. */
 (function () {
   if (window.__darBoxes) { window.__darBoxes.redraw(); return; }
@@ -26,7 +29,6 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr .date{color:#B8841A;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin:0 0 6px}' +
     '.dtr h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:2.1rem;margin:0 0 6px}' +
     '.dtr .upd{font-size:.9rem;color:#3b5a60;margin:0 0 22px}' +
-    '.dtr .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(240px,calc((100% - 36px)/3))),1fr));grid-auto-rows:1fr;gap:18px}' +
     '.dtr .card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px}' +
     '.dtr .trk{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}' +
     '.dtr .meta{font-size:.85rem;margin:0;color:#3b5a60}.dtr .horse{font-weight:700;font-size:1.08rem;margin:0}' +
@@ -34,8 +36,17 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr .card.br{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top:4px solid #E0A226}.dtr .card.br .trk,.dtr .card.br .horse{color:#fff}.dtr .card.br .meta{color:#D7E2F5}' +
     '.dtr .tag{display:table;margin-top:6px;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px}' +
     '.dtr .t-pre{background:#E6ECF5;color:#1F3E6E}.dtr .t-ok{background:#E3EFE6;color:#1F5A33}.dtr .t-new{background:#FBEBC4;color:#7A5410}.dtr .t-off{background:#F3DEDA;color:#8A2D1F}' +
-    '.dtr .show{background:#154750;color:#FBF6EA}.dtr .show p{margin:0 0 14px;font-size:1.02rem}' +
-    '.dtr .btn{display:inline-block;background:#E0A226;color:#0F2F35;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px}' +
+    /* Home: four equal buttons, and Blue Ribbon boxes of the same size */
+    '.dtr .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin:0 0 26px}' +
+    '.dtr .four>.card{min-height:200px}' +
+    '.dtr a.tile,.dtr a.tile:hover,.dtr a.tile:visited{display:flex;flex-direction:column;background:#154750;color:#FBF6EA;text-decoration:none;border:0;border-top:4px solid #154750}' +
+    '.dtr a.tile.br,.dtr a.tile.br:hover{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top-color:#E0A226}' +
+    '.dtr a.tile:hover{box-shadow:0 8px 24px rgba(21,71,80,.3)}.dtr a.tile:focus-visible{outline:3px solid #E0A226;outline-offset:3px}' +
+    '.dtr a.tile b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:1.1rem;line-height:1.3;color:#fff}' +
+    '.dtr a.tile i{display:block;font-style:normal;font-size:.9rem;line-height:1.35;margin:6px 0 12px;color:#E4ECEC}' +
+    '.dtr a.tile u{display:block;margin-top:auto;text-decoration:none;font-weight:700;font-size:.9rem;color:#F2C25B}' +
+    '.dtr #dar-blue{scroll-margin-top:90px}' +
+    '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:16px 14px}.dtr a.tile b{font-size:1rem}}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
     '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
@@ -83,39 +94,54 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     return "We have no picks today." + (d.picks_back ? " Picks return " + d.picks_back + "." : "");
   }
 
+  function tile(cls, href, title, sub, go, out) {
+    return '<a class="card tile' + cls + '" href="' + esc(href) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(title) + '</b><i>' + esc(sub) + '</i><u>' + go + '</u></a>';
+  }
+
+  /* "Yesterday's results" only when the results really are from the day before; otherwise name the day. */
+  function resultsTitle(d) {
+    var R = d.results;
+    if (!R || !R.rows || !R.rows.length) return "Latest results";
+    if (Date.parse(d.date) - Date.parse(R.date) === 864e5) return "Yesterday's results";
+    return String(R.date_label || "Latest").split(",")[0] + "'s results";
+  }
+
+  function fourButtons(d) {
+    var n = (d.selections || []).length, R = d.results, has = R && R.rows && R.rows.length;
+    return '<div class="four">' +
+      tile(' br', '#dar-blue', 'Blue Ribbon Selections', d.no_picks ? 'No picks today' : (n ? n + ' today' : 'None today'), n ? 'See the picks &darr;' : 'Details &darr;') +
+      tile('', d.show_url || DAR_CHANNEL, 'Play the episode', d.no_picks ? "Birdie's latest show" : "Birdie's show for today", 'Watch on YouTube &rarr;', true) +
+      tile('', '/full-card', "Today's full cards", d.no_picks ? 'No picks today' : 'Birdie\'s picks in every race we cover', 'See the cards &rarr;') +
+      tile('', '/results', resultsTitle(d), has ? String(R.date_label).replace(/, \d{4}$/, '') : 'Posted each morning after a race day', 'See the results &rarr;') +
+      '</div>';
+  }
+
   function today(el, d) {
-    if (d.no_picks) {
-      var resN = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
-      el.innerHTML = wrap(
-        (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
-        '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
-        '<div class="grid"><div class="card"><p class="trk">No picks today</p><p class="meta">' + esc(noPicksText(d)) + '</p></div>' +
-        (d.show_url ? '<div class="card show"><p>Watch Birdie\'s latest show.</p><a class="btn" href="' + esc(d.show_url || DAR_CHANNEL) + '" target="_blank" rel="noopener">Play the episode</a></div>' : '') +
-        '</div>' +
-        '<p class="tot">' + (d.totals_line || "") + '</p>' +
-        (resN ? '<div class="scr">' + resN + '</div>' : ''));
-      return;
+    var sel = d.no_picks ? [] : (d.selections || []);
+    var res = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
+    var blue;
+    if (sel.length) {
+      blue = '<p class="brhead">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + ' &middot; ' + sel.length + ' today</p><div class="four">' +
+        sel.map(function (p) {
+          var t = TAG[p.status] || TAG.pre;
+          return '<div class="card br"><p class="trk">' + ROS + esc(p.track) + '</p><p class="meta">Race ' + esc(p.race) + ' &middot; ' + esc(p.post) +
+            '</p><p class="horse">' + esc(p.horse) + '</p><span class="tag ' + t[0] + '">' + t[1] + '</span></div>';
+        }).join("") + '</div>';
+    } else {
+      blue = '<div class="card"><p class="trk">' + (d.no_picks ? 'No picks today' : ROS + 'No Blue Ribbon Selections today') + '</p><p class="meta">' +
+        esc(d.no_picks ? noPicksText(d) : (d.no_selection_note || "We only bet when the numbers say so.")) + '</p></div>';
     }
-    var sel = d.selections || [];
-    var cards = sel.map(function (p) {
-      var t = TAG[p.status] || TAG.pre;
-      return '<div class="card br"><p class="trk">' + ROS + esc(p.track) + '</p><p class="meta">Race ' + esc(p.race) + ' &middot; ' + esc(p.post) +
-        '</p><p class="horse">' + esc(p.horse) + '</p><span class="tag ' + t[0] + '">' + t[1] + '</span></div>';
-    });
-    cards.push('<div class="card show"><p>Watch Birdie break down today\'s card in about 90 seconds.</p><a class="btn" href="' + esc(d.show_url || DAR_CHANNEL) + '" target="_blank" rel="noopener">Play the episode</a></div>');
     var scr = (d.scratch_notes && d.scratch_notes.length) ? d.scratch_notes.map(function (s) { return "<p>" + s + "</p>"; }).join("")
       : "<p>Scratches are checked about an hour before each track's first post.</p>";
-    var res = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
     el.innerHTML = wrap(
       (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
-      '<p class="upd">' + (d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>' +
-      '<p class="brhead">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + ' &middot; ' + (sel.length || 'none') + ' today</p>' +
-      '<div class="grid">' + (sel.length ? '' : '<div class="card"><p class="trk">No Blue Ribbon Selections today</p><p class="meta">' + esc(d.no_selection_note || "We only bet when the numbers say so.") + '</p></div>') + cards.join("") + '</div>' +
-      '<p class="tot">' + (d.totals_line || "") + '<a href="/full-card">See every race on Today\'s Full Cards &rarr;</a>' +
-        (d.results && d.results.rows && d.results.rows.length ? ' &middot; <a href="/results">' + esc(d.results.date_label.split(",")[0]) + '\'s results &rarr;</a>' : '') + '</p>' +
+      (d.no_picks ? '' : '<p class="upd">' + (d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>') +
+      fourButtons(d) +
+      '<div id="dar-blue">' + blue + '</div>' +
+      '<p class="tot">' + (d.totals_line || "") + '</p>' +
       (res ? '<div class="scr">' + res + '</div>' : '') +
-      '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>');
+      (d.no_picks ? '' : '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>'));
   }
 
   function fullcard(el, d) {
