@@ -1,3 +1,4 @@
+var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; // fallback until a show_url is set for the day
 /* Dawn at the Rail: self-updating website boxes, all drawn from data/today.json.
    Squarespace Embed (Code Snippet) blocks, one per spot:
      Home, Today box:   <div id="dar-today"></div><script src="https://dawnattherail.github.io/today/js/today-box.js"></script>
@@ -89,7 +90,7 @@
         (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
         '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
         '<div class="grid"><div class="card"><p class="trk">No picks today</p><p class="meta">' + esc(noPicksText(d)) + '</p></div>' +
-        (d.show_url ? '<div class="card show"><p>Watch Birdie\'s latest show.</p><a class="btn" href="' + esc(d.show_url) + '" target="_blank" rel="noopener">Play the episode</a></div>' : '') +
+        (d.show_url ? '<div class="card show"><p>Watch Birdie\'s latest show.</p><a class="btn" href="' + esc(d.show_url || DAR_CHANNEL) + '" target="_blank" rel="noopener">Play the episode</a></div>' : '') +
         '</div>' +
         '<p class="tot">' + (d.totals_line || "") + '</p>' +
         (resN ? '<div class="scr">' + resN + '</div>' : ''));
@@ -101,7 +102,7 @@
       return '<div class="card br"><p class="trk">' + ROS + esc(p.track) + '</p><p class="meta">Race ' + esc(p.race) + ' &middot; ' + esc(p.post) +
         '</p><p class="horse">' + esc(p.horse) + '</p><span class="tag ' + t[0] + '">' + t[1] + '</span></div>';
     });
-    cards.push('<div class="card show"><p>Watch Birdie break down today\'s card in about 90 seconds.</p><a class="btn" href="' + esc(d.show_url || "#") + '" target="_blank" rel="noopener">Play the episode</a></div>');
+    cards.push('<div class="card show"><p>Watch Birdie break down today\'s card in about 90 seconds.</p><a class="btn" href="' + esc(d.show_url || DAR_CHANNEL) + '" target="_blank" rel="noopener">Play the episode</a></div>');
     var scr = (d.scratch_notes && d.scratch_notes.length) ? d.scratch_notes.map(function (s) { return "<p>" + s + "</p>"; }).join("")
       : "<p>Scratches are checked about an hour before each track's first post.</p>";
     var res = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
