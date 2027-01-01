@@ -133,8 +133,8 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
       blue = '<div class="card"><p class="trk">' + (d.no_picks ? 'No picks today' : ROS + 'No Blue Ribbon Selections today') + '</p><p class="meta">' +
         esc(d.no_picks ? noPicksText(d) : (d.no_selection_note || "We only bet when the numbers say so.")) + '</p></div>';
     }
-    var scr = (d.scratch_notes && d.scratch_notes.length) ? d.scratch_notes.map(function (s) { return "<p>" + s + "</p>"; }).join("")
-      : "<p>Scratches are checked about an hour before each track's first post.</p>";
+    /* Same line as the Full Card, then any Blue Ribbon Selection changed by scratches. */
+    var scr = '<p>' + scratchText(d.fullcard) + '</p>' + (d.scratch_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
     el.innerHTML = wrap(
       (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
@@ -143,14 +143,15 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
       '<div id="dar-blue">' + blue + '</div>' +
       '<p class="tot">' + (d.totals_line || "") + '</p>' +
       (res ? '<div class="scr">' + res + '</div>' : '') +
-      (d.no_picks ? '' : '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>'));
+      (d.no_picks ? '' : '<div class="scr">' + scr + '</div>'));
   }
 
   function names(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 
-  /* Scratches line (Chris, Jan 1 2027): right under the Full Card heading. A track shows its pull
+  /* Scratches line (Chris, Jan 1 2027): the same words on the Full Card and in the home page box. A track shows its pull
      time until its scratches are in; then the time goes away and the track is listed as in. */
-  function scratchLine(fc) {
+  function scratchText(fc) {
+    fc = fc || {};
     var pulls = fc.scratch_pulls || [], done = [], wait = [];
     pulls.forEach(function (p) {
       var left = p.tracks.filter(function (t) { return (fc.scratches_in || []).indexOf(t) < 0; });
@@ -162,7 +163,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     else if (done.length) s.push(esc(names(done)) + (done.length > 1 ? " are in." : " is in."));
     if (wait.length) s.push((done.length ? "Still to come: " : "Coming in: ") + wait.join("; ") + ".");
     if (fc.scratch_note) s.push(fc.scratch_note);
-    return '<p class="scr top"><b>Scratches:</b> ' + (s.join(" ") || "Checked about an hour before each track's first post.") + '</p>';
+    return '<b>Scratches:</b> ' + (s.join(" ") || "Checked about an hour before each track's first post.");
   }
 
   /* Full Card order (Chris, Jan 1 2027): heading, Blue Ribbon Selections, scratches line, A/B/C line, tables. */
@@ -185,7 +186,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     fc.rows.forEach(function (r) { if (!byTrack[r.track]) { byTrack[r.track] = []; order.push(r.track); } byTrack[r.track].push(r); });
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
-      '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' + (order.length ? blueLine(d) + scratchLine(fc) : '') +
+      '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' + (order.length ? blueLine(d) + '<p class="scr top">' + scratchText(fc) + '</p>' : '') +
       '<p class="scr abc"><b>A, B and C:</b> Birdie\'s selections in every race we cover. A is the top pick, then B and C. These are picks, not bets.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
