@@ -50,7 +50,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:12px}.dtr a.tile b{font-size:.95rem}.dtr .four .trk{font-size:.98rem}.dtr .four .tag{font-size:.66rem}}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
     '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}.dtr .scr.top{margin:12px 0 16px}' +
-    '.dtr .bline{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-left:4px solid #E0A226;border-radius:8px;padding:10px 14px;margin:8px 0 0}.dtr .bline p{margin:4px 0 0}.dtr .bline p.bh{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.05rem;margin:0}' +
+    '.dtr .bline{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-left:4px solid #E0A226;border-radius:8px;padding:10px 14px;margin:8px 0 0}.dtr .bline p{margin:4px 0 0}.dtr .bline p.bn{margin:2px 0 0;font-size:.9rem;color:#D7E2F5}.dtr .bline p.bh{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.05rem;margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
     /* Full Cards */
     '.dtr .legend{font-size:.9rem;color:#3b5a60;margin:0 0 18px}' +
@@ -168,7 +168,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
   /* Full Card order (Chris, Jan 1 2027): heading, Blue Ribbon Selections, scratches line, A/B/C line, tables. */
   function blueLine(d) {
     var sel = d.selections || [];
-    return '<div class="bline"><p class="bh">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + (sel.length ? '' : ': none today') + '</p>' +
+    return '<div class="bline"><p class="bh">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + (sel.length ? '' : ': none today') + '</p><p class="bn">Our bets, highlighted in blue on the card.</p>' +
       sel.map(function (p) {
         return '<p><b>' + esc(p.horse) + '</b> &middot; ' + esc(p.track) + ' Race ' + esc(p.race) + ' &middot; ' + esc(p.post) + '</p>';
       }).join("") + '</div>';
@@ -186,7 +186,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' + (order.length ? blueLine(d) + scratchLine(fc) : '') +
-      '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
+      '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
         return '<tr class="' + (r.blue ? 'blue' : '') + '"><td>R' + esc(r.race) + '</td><td>' + esc(r.post) + '</td><td><b>' + esc(r.top) + '</b>' +
