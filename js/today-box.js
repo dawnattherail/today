@@ -23,8 +23,8 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
   var BASE = "https://dawnattherail.github.io/today/";
   var ROS = '<svg class="ros" width="18" height="22" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 11 2 20 5.5 17.5 8 20 8 12Z M12 11 14 20 10.5 17.5 8 20 8 12Z" fill="#E0A226"/><circle cx="8" cy="7" r="6.4" fill="#fff" stroke="#E0A226" stroke-width="1.6"/><circle cx="8" cy="7" r="3.4" fill="#1F4E9E"/></svg>';
   var ROS_S = ROS.replace('width="18" height="22"', 'width="12" height="15"');
-  var TAG = {ok: ["t-ok", "Still running after scratches"], new: ["t-new", "Became a Blue Ribbon Selection after scratches"],
-             pre: ["t-pre", "Scratches checked before first post"], won: ["t-ok", "Won"], lost: ["t-off", "Did not win"]};
+  var TAG = {ok: ["t-ok", "Still running"], new: ["t-new", "New after scratches"],
+             pre: ["t-pre", "Scratch check to come"], won: ["t-ok", "Won"], lost: ["t-off", "Did not win"]};
   var CSS = '.dtr{font-family:"Source Serif Pro","Source Serif 4",Georgia,serif;color:#0F2F35;line-height:1.5;padding:8px 0}.dtr *{box-sizing:border-box}' +
     '.dtr .date{color:#B8841A;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin:0 0 6px}' +
     '.dtr h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:2.1rem;margin:0 0 6px}' +
@@ -38,15 +38,16 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr .t-pre{background:#E6ECF5;color:#1F3E6E}.dtr .t-ok{background:#E3EFE6;color:#1F5A33}.dtr .t-new{background:#FBEBC4;color:#7A5410}.dtr .t-off{background:#F3DEDA;color:#8A2D1F}' +
     /* Home: four equal buttons, and Blue Ribbon boxes of the same size */
     '.dtr .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin:0 0 26px}' +
-    '.dtr .four>.card{min-height:200px}' +
+    '.dtr .four>.card{min-height:140px;padding:12px 16px}' +
+    '.dtr .four .trk{font-size:1.05rem;line-height:1.3;margin:0 0 3px}.dtr .four .meta{line-height:1.35}.dtr .four .horse{font-size:1rem;line-height:1.3}.dtr .four .tag{margin-top:5px;font-size:.7rem;line-height:1.4}' +
     '.dtr a.tile,.dtr a.tile:hover,.dtr a.tile:visited{display:flex;flex-direction:column;background:#154750;color:#FBF6EA;text-decoration:none;border:0;border-top:4px solid #154750}' +
     '.dtr a.tile.br,.dtr a.tile.br:hover{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top-color:#E0A226}' +
     '.dtr a.tile:hover{box-shadow:0 8px 24px rgba(21,71,80,.3)}.dtr a.tile:focus-visible{outline:3px solid #E0A226;outline-offset:3px}' +
-    '.dtr a.tile b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:1.1rem;line-height:1.3;color:#fff}' +
-    '.dtr a.tile i{display:block;font-style:normal;font-size:.9rem;line-height:1.35;margin:6px 0 12px;color:#E4ECEC}' +
+    '.dtr a.tile b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:1.05rem;line-height:1.25;color:#fff}' +
+    '.dtr a.tile i{display:block;font-style:normal;font-size:.88rem;line-height:1.3;margin:3px 0 6px;color:#E4ECEC}' +
     '.dtr a.tile u{display:block;margin-top:auto;text-decoration:none;font-weight:700;font-size:.9rem;color:#F2C25B}' +
     '.dtr #dar-blue{scroll-margin-top:90px}' +
-    '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:16px 14px}.dtr a.tile b{font-size:1rem}}' +
+    '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:12px}.dtr a.tile b{font-size:.95rem}.dtr .four .trk{font-size:.98rem}.dtr .four .tag{font-size:.66rem}}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
     '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
@@ -110,9 +111,9 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     var n = (d.selections || []).length, R = d.results, has = R && R.rows && R.rows.length;
     return '<div class="four">' +
       tile(' br', '#dar-blue', 'Blue Ribbon Selections', d.no_picks ? 'No picks today' : (n ? n + ' today' : 'None today'), n ? 'See the picks &darr;' : 'Details &darr;') +
-      tile('', d.show_url || DAR_CHANNEL, 'Play the episode', d.no_picks ? "Birdie's latest show" : "Birdie's show for today", 'Watch on YouTube &rarr;', true) +
-      tile('', '/full-card', "Today's full cards", d.no_picks ? 'No picks today' : 'Birdie\'s picks in every race we cover', 'See the cards &rarr;') +
-      tile('', '/results', resultsTitle(d), has ? String(R.date_label).replace(/, \d{4}$/, '') : 'Posted each morning after a race day', 'See the results &rarr;') +
+      tile('', d.show_url || DAR_CHANNEL, 'Play the episode', d.no_picks ? "Birdie's latest show" : "Birdie's new show", 'Watch now &rarr;', true) +
+      tile('', '/full-card', "Today's full cards", d.no_picks ? 'No picks today' : 'Picks in every race', 'See the cards &rarr;') +
+      tile('', '/results', resultsTitle(d), has ? String(R.date_label).replace(/, \d{4}$/, '').replace(/(, [A-Z][a-z]{2})[a-z]+/, '$1') : 'Posted each morning after a race day', 'See the results &rarr;') +
       '</div>';
   }
 
