@@ -11,20 +11,18 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
    "publish_at" = Fort Lauderdale civil dawn (UTC). Until that moment visitors keep seeing
    "previous"; from that moment they see "day". Scratch updates rewrite "day" in place.
 
-   Home buttons (Chris, Jan 1 2027): four same-size buttons in one row (two by two on phones):
-   Blue Ribbon Selections (jumps to the boxes below), the show, today's full cards, last results.
+   Home page (Chris, Jan 1 2027): four same-size buttons in one row (two by two on phones), then
+   the record box, last Blue Ribbon result and scratches. The Blue Ribbon button shows the count and
+   opens the Full Card, which lists the selections; they are not listed on the home page.
 
-   Rules (Chris): one same-size box per Blue Ribbon Selection, even from the same track, the same
-   size as the four buttons; scratched selections leave the grid and
-   appear only in the Scratches line. Covers are never shown. Money is on a flat $2 basis. */
+   Rules (Chris): scratched selections are left out of the lists and named only in the
+   Scratches box. Covers are never shown. Money is on a flat $2 basis. */
 (function () {
   if (window.__darBoxes) { window.__darBoxes.redraw(); return; }
   var last = null;
   var BASE = "https://dawnattherail.github.io/today/";
   var ROS = '<svg class="ros" width="18" height="22" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 11 2 20 5.5 17.5 8 20 8 12Z M12 11 14 20 10.5 17.5 8 20 8 12Z" fill="#E0A226"/><circle cx="8" cy="7" r="6.4" fill="#fff" stroke="#E0A226" stroke-width="1.6"/><circle cx="8" cy="7" r="3.4" fill="#1F4E9E"/></svg>';
   var ROS_S = ROS.replace('width="18" height="22"', 'width="12" height="15"');
-  var TAG = {ok: ["t-ok", "Still running"], new: ["t-new", "New after scratches"],
-             pre: ["t-pre", "Scratch check to come"], won: ["t-ok", "Won"], lost: ["t-off", "Did not win"]};
   var CSS = '.dtr{font-family:"Source Serif Pro","Source Serif 4",Georgia,serif;color:#0F2F35;line-height:1.5;padding:8px 0}.dtr *{box-sizing:border-box}' +
     '.dtr .date{color:#B8841A;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin:0 0 6px}' +
     '.dtr h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:2.1rem;margin:0 0 6px}' +
@@ -32,10 +30,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr .card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(21,71,80,.12);padding:20px}' +
     '.dtr .trk{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#154750;font-size:1.15rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}' +
     '.dtr .meta{font-size:.85rem;margin:0;color:#3b5a60}.dtr .horse{font-weight:700;font-size:1.08rem;margin:0}' +
-    '.dtr .brhead{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:#1F4E9E;font-size:1.2rem;margin:0 0 12px}' +
     '.dtr .card.br{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-top:4px solid #E0A226}.dtr .card.br .trk,.dtr .card.br .horse{color:#fff}.dtr .card.br .meta{color:#D7E2F5}' +
-    '.dtr .tag{display:table;margin-top:6px;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px}' +
-    '.dtr .t-pre{background:#E6ECF5;color:#1F3E6E}.dtr .t-ok{background:#E3EFE6;color:#1F5A33}.dtr .t-new{background:#FBEBC4;color:#7A5410}.dtr .t-off{background:#F3DEDA;color:#8A2D1F}' +
     /* Home: four equal buttons, and Blue Ribbon boxes of the same size */
     '.dtr .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin:0 0 26px}' +
     '.dtr .four>.card{min-height:140px;padding:12px 16px}' +
@@ -46,9 +41,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr a.tile b{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:1.05rem;line-height:1.25;color:#fff}' +
     '.dtr a.tile i{display:block;font-style:normal;font-size:.88rem;line-height:1.3;margin:3px 0 6px;color:#E4ECEC}' +
     '.dtr a.tile u{display:block;margin-top:auto;text-decoration:none;font-weight:700;font-size:.9rem;color:#F2C25B}' +
-    '.dtr #dar-blue{scroll-margin-top:90px}' +
     '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:12px}.dtr a.tile b{font-size:.95rem}.dtr .four .trk{font-size:.98rem}.dtr .four .tag{font-size:.66rem}}' +
-    '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
     '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}.dtr .scr.top{margin:12px 0 0}.dtr .scr.abc{margin:12px 0 18px}' +
     '.dtr .bline{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-left:4px solid #E0A226;border-radius:8px;padding:10px 14px;margin:8px 0 0}.dtr .bline p{margin:4px 0 0}.dtr .bline p.bn{margin:2px 0 0;font-size:.9rem;color:#D7E2F5}.dtr .bline p.bh{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.05rem;margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
@@ -111,7 +104,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
   function fourButtons(d) {
     var n = (d.selections || []).length, R = d.results, has = R && R.rows && R.rows.length;
     return '<div class="four">' +
-      tile(' br', '#dar-blue', 'Blue Ribbon Selections', d.no_picks ? 'No picks today' : (n ? n + ' today' : 'None today'), n ? 'See the picks &darr;' : 'Details &darr;') +
+      tile(' br', '/full-card', 'Blue Ribbon Selections', d.no_picks ? 'No picks today' : (n ? n + ' today' : 'None today'), n ? 'See the picks &rarr;' : 'Details &rarr;') +
       tile('', d.show_url || DAR_CHANNEL, 'Play the episode', d.no_picks ? "Birdie's latest show" : "Birdie's new show", 'Watch now &rarr;', true) +
       tile('', '/full-card', "Today's full cards", d.no_picks ? 'No picks today' : 'Picks in every race', 'See the cards &rarr;') +
       tile('', '/results', resultsTitle(d), has ? String(R.date_label).replace(/, \d{4}$/, '').replace(/(, [A-Z][a-z]{2})[a-z]+/, '$1') : 'Posted each morning after a race day', 'See the results &rarr;') +
@@ -119,29 +112,15 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
   }
 
   function today(el, d) {
-    var sel = d.no_picks ? [] : (d.selections || []);
     var res = (d.results_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
-    var blue;
-    if (sel.length) {
-      blue = '<p class="brhead">' + ROS + 'Blue Ribbon Selection' + (sel.length === 1 ? '' : 's') + ' &middot; ' + sel.length + ' today</p><div class="four">' +
-        sel.map(function (p) {
-          var t = TAG[p.status] || TAG.pre;
-          return '<div class="card br"><p class="trk">' + ROS + esc(p.track) + '</p><p class="meta">Race ' + esc(p.race) + ' &middot; ' + esc(p.post) +
-            '</p><p class="horse">' + esc(p.horse) + '</p><span class="tag ' + t[0] + '">' + t[1] + '</span></div>';
-        }).join("") + '</div>';
-    } else {
-      blue = '<div class="card"><p class="trk">' + (d.no_picks ? 'No picks today' : ROS + 'No Blue Ribbon Selections today') + '</p><p class="meta">' +
-        esc(d.no_picks ? noPicksText(d) : (d.no_selection_note || "We only bet when the numbers say so.")) + '</p></div>';
-    }
     /* Same line as the Full Card, then any Blue Ribbon Selection changed by scratches. */
     var scr = '<p>' + scratchText(d.fullcard) + '</p>' + (d.scratch_notes || []).map(function (s) { return "<p>" + s + "</p>"; }).join("");
     el.innerHTML = wrap(
       (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Today at the Rail</h2>' +
-      (d.no_picks ? '' : '<p class="upd">' + (d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>') +
+      '<p class="upd">' + (d.no_picks ? esc(noPicksText(d)) : d.phase === "morning" ? "Scratches checked &middot; Updated " + esc(d.updated) : "Picks posted at dawn &middot; Scratches checked before first post") + '</p>' +
       fourButtons(d) +
-      '<div id="dar-blue">' + blue + '</div>' +
-      '<p class="tot">' + (d.totals_line || "") + '</p>' +
+      (d.totals_line ? '<div class="scr"><p>' + d.totals_line + '</p></div>' : '') +
       (res ? '<div class="scr">' + res + '</div>' : '') +
       (d.no_picks ? '' : '<div class="scr">' + scr + '</div>'));
   }
