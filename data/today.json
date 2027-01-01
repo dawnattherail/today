@@ -4,7 +4,7 @@
   "date": "2027-01-01",
   "date_label": "Friday, January 1, 2027",
   "phase": "morning",
-  "updated": "10:55 AM ET",
+  "updated": "1:40 PM ET",
   "selections": [],
   "no_selection_note": "No Blue Ribbon Selections today, so Birdie is passing.",
   "scratch_notes": [],
@@ -758,9 +758,9 @@
      "track": "Oaklawn",
      "race": 4,
      "post": "2:58 PM",
-     "top": "#6 Get Her Number",
-     "second": "#8 Aero Star",
-     "third": "#3 Nabokov",
+     "top": "#8 Aero Star",
+     "second": "#9 Halfway Joking",
+     "third": "#5 Sexagenarian",
      "blue": false,
      "skip": ""
     },
@@ -770,7 +770,7 @@
      "post": "3:28 PM",
      "top": "#8 Castle Run",
      "second": "#9 Audubon Road",
-     "third": "#1 Big Braciole",
+     "third": "#5 Irish Guard",
      "blue": false,
      "skip": ""
     },
@@ -779,8 +779,8 @@
      "race": 6,
      "post": "3:58 PM",
      "top": "#6 Flanker",
-     "second": "#3 Union Star",
-     "third": "#8 Stormy Boy",
+     "second": "#8 Stormy Boy",
+     "third": "#9 Cougar Magnet",
      "blue": false,
      "skip": ""
     },
@@ -788,8 +788,8 @@
      "track": "Oaklawn",
      "race": 7,
      "post": "4:28 PM",
-     "top": "#8 Pride's Prince",
-     "second": "#5 Proprietary Trade",
+     "top": "#5 Proprietary Trade",
+     "second": "#4 Show Time",
      "third": "#1 Mister Mmmmm",
      "blue": false,
      "skip": ""
@@ -798,9 +798,9 @@
      "track": "Oaklawn",
      "race": 8,
      "post": "4:58 PM",
-     "top": "#6 Multitask",
-     "second": "#2 Raymond",
-     "third": "#8 Devil's Tower",
+     "top": "#2 Raymond",
+     "second": "#8 Devil's Tower",
+     "third": "#10 Bourbon Bash",
      "blue": false,
      "skip": ""
     },
@@ -808,9 +808,9 @@
      "track": "Oaklawn",
      "race": 9,
      "post": "5:26 PM",
-     "top": "#8 Groveland",
-     "second": "#6 Drake's Passage",
-     "third": "#7 Native Land",
+     "top": "#6 Drake's Passage",
+     "second": "#7 Native Land",
+     "third": "#3 Doublecents",
      "blue": false,
      "skip": ""
     },
@@ -818,9 +818,9 @@
      "track": "Oaklawn",
      "race": 10,
      "post": "5:54 PM",
-     "top": "#10 Margin of Air",
-     "second": "#2 Bourbon Society",
-     "third": "#7 Coach Cronin",
+     "top": "#3 Strate Cash",
+     "second": "#7 Coach Cronin",
+     "third": "#8 Gun Party",
      "blue": false,
      "skip": ""
     },
@@ -937,7 +937,8 @@
     "Belmont",
     "Gulfstream",
     "Tampa Bay",
-    "Fair Grounds"
+    "Fair Grounds",
+    "Oaklawn"
    ]
   }
  },
