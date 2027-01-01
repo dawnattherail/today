@@ -49,7 +49,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr #dar-blue{scroll-margin-top:90px}' +
     '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{padding:12px}.dtr a.tile b{font-size:.95rem}.dtr .four .trk{font-size:.98rem}.dtr .four .tag{font-size:.66rem}}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
-    '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}.dtr .scr.top{margin:12px 0 16px}' +
+    '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}.dtr .scr.top{margin:12px 0 0}.dtr .scr.abc{margin:12px 0 18px}' +
     '.dtr .bline{background:linear-gradient(160deg,#2457AD,#173E80);color:#fff;border-left:4px solid #E0A226;border-radius:8px;padding:10px 14px;margin:8px 0 0}.dtr .bline p{margin:4px 0 0}.dtr .bline p.bn{margin:2px 0 0;font-size:.9rem;color:#D7E2F5}.dtr .bline p.bh{display:flex;align-items:center;gap:8px;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.05rem;margin:0}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
     /* Full Cards */
@@ -186,7 +186,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
       '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' + (order.length ? blueLine(d) + scratchLine(fc) : '') +
-      '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets.</p>';
+      '<p class="scr abc"><b>A, B and C:</b> Birdie\'s selections in every race we cover. A is the top pick, then B and C. These are picks, not bets.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
         return '<tr class="' + (r.blue ? 'blue' : '') + '"><td>R' + esc(r.race) + '</td><td>' + esc(r.post) + '</td><td><b>' + esc(r.top) + '</b>' +
