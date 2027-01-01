@@ -3,489 +3,14 @@
  "day": {
   "date": "2027-01-01",
   "date_label": "Friday, January 1, 2027",
-  "phase": "night",
-  "updated": "8:00 PM ET",
+  "phase": "morning",
+  "updated": "10:55 AM ET",
   "selections": [],
   "no_selection_note": "No Blue Ribbon Selections today, so Birdie is passing.",
   "scratch_notes": [],
   "results_notes": [
    "<b>Thursday's Blue Ribbon result:</b> Cuddy's Lucky ran 2nd in Gulfstream Race 3. The Fair Grounds Race 4 selection was withdrawn after the morning scratches."
   ],
-  "fullcard": {
-   "rows": [
-    {
-     "track": "Belmont",
-     "race": 1,
-     "post": "11:40 AM",
-     "top": "#7 Lady Girvin",
-     "second": "#8 Gnosis",
-     "third": "#6 Golden Ember",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 2,
-     "post": "12:10 PM",
-     "top": "#5 Laker",
-     "second": "#6 Jet Mist",
-     "third": "#2 Santina",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 3,
-     "post": "12:39 PM",
-     "top": "#4 Tenebris",
-     "second": "#8 Projectability",
-     "third": "#3 Shak Town",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 4,
-     "post": "1:08 PM",
-     "top": "#2 Hyperborean Spirit",
-     "second": "#4 Jetty Up",
-     "third": "#1 Saratoga Tea",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 5,
-     "post": "1:38 PM",
-     "top": "#3 Solaia",
-     "second": "#10 Immaculate Moon",
-     "third": "#11 Luckbeourlady",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 6,
-     "post": "2:08 PM",
-     "top": "#2 Vekoma Dream",
-     "second": "#9 Blooming Sally",
-     "third": "#10 March",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 7,
-     "post": "2:38 PM",
-     "top": "#7 Shoot the Nickel",
-     "second": "#8 Card Trick",
-     "third": "#5 Red State",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 8,
-     "post": "3:09 PM",
-     "top": "#13 Rossbeigh",
-     "second": "#14 Sharons Pharoah",
-     "third": "#6 Barker",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 9,
-     "post": "3:40 PM",
-     "top": "#2 Mischief in Motion",
-     "second": "#8 Seat At the Table",
-     "third": "#7 Victory Hall",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Belmont",
-     "race": 10,
-     "post": "4:10 PM",
-     "top": "#8 Whatta Weekend",
-     "second": "#2 The Gael",
-     "third": "#5 Ms Nikki D",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 1,
-     "post": "2:35 PM",
-     "top": "#6 Dijon",
-     "second": "#3 Please Hold",
-     "third": "#2 Charlie's Rocket",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 2,
-     "post": "3:05 PM",
-     "top": "#7 Take the Hint",
-     "second": "#3 King Jules",
-     "third": "#4 Angelic Knight",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 3,
-     "post": "3:35 PM",
-     "top": "#8 Spirit of America",
-     "second": "#6 Boost Me Baby",
-     "third": "#1 Stellar Knickie",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 4,
-     "post": "4:05 PM",
-     "top": "#6 Rock N Roll Bolt",
-     "second": "#7 Field Study",
-     "third": "#1 Company You Keep",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 5,
-     "post": "4:35 PM",
-     "top": "#9 Miracle Mark",
-     "second": "#4 Footprint",
-     "third": "#10 Guns and Glory",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 6,
-     "post": "5:05 PM",
-     "top": "#3 Tum Tap",
-     "second": "#5 Drink This Cup",
-     "third": "#6 Stipulate",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 7,
-     "post": "5:35 PM",
-     "top": "#2 Second Opinion",
-     "second": "#9 Etna",
-     "third": "#3 Summer Memories",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 8,
-     "post": "6:05 PM",
-     "top": "#7 Lambo",
-     "second": "#5 American Xperiment",
-     "third": "#1 Prayforpeace",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Fair Grounds",
-     "race": 9,
-     "post": "6:35 PM",
-     "top": "#8 Jazzy Gal",
-     "second": "#7 Visionista",
-     "third": "#6 Cajun Catalina",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 1,
-     "post": "12:20 PM",
-     "top": "#4 Instantly",
-     "second": "#8 Cuban Cowboy",
-     "third": "#3 Unreachable Star",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 2,
-     "post": "12:49 PM",
-     "top": "#6 Bama Jamma",
-     "second": "#2 La Leal",
-     "third": "#1 Guerrera",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 3,
-     "post": "1:18 PM",
-     "top": "#4 Foligno",
-     "second": "#5 Leo's Rocket",
-     "third": "#2 Noahs Pride",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 4,
-     "post": "1:47 PM",
-     "top": "#4 Frosty Belle",
-     "second": "#1 Golden Valley",
-     "third": "#3 Zealot",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 5,
-     "post": "2:17 PM",
-     "top": "#1 Chef Curry",
-     "second": "#2 Donegal Ceili",
-     "third": "#6 Woogie",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 6,
-     "post": "2:47 PM",
-     "top": "#6 To the Eastside",
-     "second": "#8 Saltwater Cowboy",
-     "third": "#3 Grim Reaper",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 7,
-     "post": "3:18 PM",
-     "top": "#4 Assertiveness",
-     "second": "#3 No More War",
-     "third": "#5 Gold Foot",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 8,
-     "post": "3:49 PM",
-     "top": "#3 Kerry's Kiss",
-     "second": "#1 Cassiar",
-     "third": "#5 Just Singing",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Gulfstream",
-     "race": 9,
-     "post": "4:19 PM",
-     "top": "#3 Le Amazonia",
-     "second": "#6 Tiffany Gold",
-     "third": "#8 Laigina",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 1,
-     "post": "1:30 PM",
-     "top": "#4 One Way Or Another",
-     "second": "#1 Hush It Honey",
-     "third": "#2 Walk Away Kaye",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 2,
-     "post": "1:58 PM",
-     "top": "#7 Our Liberty Belle",
-     "second": "#2 Lil Town Sis",
-     "third": "#4 Riobella",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 3,
-     "post": "2:28 PM",
-     "top": "#3 Chandon",
-     "second": "#8 Well Aware",
-     "third": "#7 Miss Arlington",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 4,
-     "post": "2:58 PM",
-     "top": "#6 Get Her Number",
-     "second": "#8 Aero Star",
-     "third": "#3 Nabokov",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 5,
-     "post": "3:28 PM",
-     "top": "#8 Castle Run",
-     "second": "#9 Audubon Road",
-     "third": "#1 Big Braciole",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 6,
-     "post": "3:58 PM",
-     "top": "#6 Flanker",
-     "second": "#3 Union Star",
-     "third": "#8 Stormy Boy",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 7,
-     "post": "4:28 PM",
-     "top": "#8 Pride's Prince",
-     "second": "#5 Proprietary Trade",
-     "third": "#1 Mister Mmmmm",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 8,
-     "post": "4:58 PM",
-     "top": "#6 Multitask",
-     "second": "#2 Raymond",
-     "third": "#8 Devil's Tower",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 9,
-     "post": "5:26 PM",
-     "top": "#8 Groveland",
-     "second": "#6 Drake's Passage",
-     "third": "#7 Native Land",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Oaklawn",
-     "race": 10,
-     "post": "5:54 PM",
-     "top": "#10 Margin of Air",
-     "second": "#2 Bourbon Society",
-     "third": "#7 Coach Cronin",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 1,
-     "post": "12:33 PM",
-     "top": "#6 Top Recruit",
-     "second": "#1 Sell It",
-     "third": "#5 Chromed Impulse",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 2,
-     "post": "1:03 PM",
-     "top": "#6 Miss Interpatation",
-     "second": "#5 Luminous Secret",
-     "third": "#1 My Cajun Lady",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 3,
-     "post": "1:34 PM",
-     "top": "#6 Tiz Awesome",
-     "second": "#2 Tiz a Princess",
-     "third": "#1 Ashweee",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 4,
-     "post": "2:04 PM",
-     "top": "#1 St Joe Kmac",
-     "second": "#4 Souper Document",
-     "third": "#5 Troegeneightor",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 5,
-     "post": "2:33 PM",
-     "top": "#9 Mrs. Katz",
-     "second": "#3 Atmidnight",
-     "third": "#4 Empress Ellie",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 6,
-     "post": "3:03 PM",
-     "top": "#7 Shahnameh",
-     "second": "#1 Louden",
-     "third": "#3 First Formation",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 7,
-     "post": "3:33 PM",
-     "top": "#9 Grace of Monaco",
-     "second": "#8 Matadora",
-     "third": "#14 Lady of Troy",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 8,
-     "post": "4:03 PM",
-     "top": "#2 Practical Bling",
-     "second": "#1 All Over It",
-     "third": "#4 Bonita Sue",
-     "blue": false,
-     "skip": ""
-    },
-    {
-     "track": "Tampa Bay",
-     "race": 9,
-     "post": "4:40 PM",
-     "top": "#5 I Wish You Love",
-     "second": "#12 Nilambar",
-     "third": "#2 Chingu",
-     "blue": false,
-     "skip": ""
-    }
-   ],
-   "scratch_note": ""
-  },
   "results": {
    "rows": [
     {
@@ -916,7 +441,482 @@
    "pct": "43.77"
   },
   "totals_line": "<b>Our Blue Ribbon record:</b> 235 selections, 69 winners, a 43.77 percent return on $2 wagers. <b>Birdie&#x27;s top pick in every race:</b> 3,322 races, 971 winners (29.2%). Through Dec 31. ",
-  "show_url": "https://www.youtube.com/watch?v=cLHJU7-QB1E"
+  "show_url": "https://www.youtube.com/watch?v=cLHJU7-QB1E",
+  "fullcard": {
+   "rows": [
+    {
+     "track": "Belmont",
+     "race": 1,
+     "post": "11:40 AM",
+     "top": "#7 Lady Girvin",
+     "second": "#8 Gnosis",
+     "third": "#6 Golden Ember",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 2,
+     "post": "12:10 PM",
+     "top": "#5 Laker",
+     "second": "#6 Jet Mist",
+     "third": "#2 Santina",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 3,
+     "post": "12:39 PM",
+     "top": "#4 Tenebris",
+     "second": "#8 Projectability",
+     "third": "#3 Shak Town",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 4,
+     "post": "1:08 PM",
+     "top": "#2 Hyperborean Spirit",
+     "second": "#4 Jetty Up",
+     "third": "#1 Saratoga Tea",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 5,
+     "post": "1:38 PM",
+     "top": "#3 Solaia",
+     "second": "#11 Luckbeourlady",
+     "third": "#4 Miss Bourbon",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 6,
+     "post": "2:08 PM",
+     "top": "#9 Blooming Sally",
+     "second": "#2 Vekoma Dream",
+     "third": "#10 March",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 7,
+     "post": "2:38 PM",
+     "top": "#7 Shoot the Nickel",
+     "second": "#8 Card Trick",
+     "third": "#5 Red State",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 8,
+     "post": "3:09 PM",
+     "top": "#3 Printer's Alley",
+     "second": "#13 Rossbeigh",
+     "third": "#6 Barker",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 9,
+     "post": "3:40 PM",
+     "top": "#2 Mischief in Motion",
+     "second": "#8 Seat At the Table",
+     "third": "#7 Victory Hall",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Belmont",
+     "race": 10,
+     "post": "4:10 PM",
+     "top": "#8 Whatta Weekend",
+     "second": "#2 The Gael",
+     "third": "#5 Ms Nikki D",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 1,
+     "post": "2:35 PM",
+     "top": "#6 Dijon",
+     "second": "#3 Please Hold",
+     "third": "#2 Charlie's Rocket",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 2,
+     "post": "3:05 PM",
+     "top": "#7 Take the Hint",
+     "second": "#3 King Jules",
+     "third": "#4 Angelic Knight",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 3,
+     "post": "3:35 PM",
+     "top": "#8 Spirit of America",
+     "second": "#6 Boost Me Baby",
+     "third": "#1 Stellar Knickie",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 4,
+     "post": "4:05 PM",
+     "top": "#6 Rock N Roll Bolt",
+     "second": "#7 Field Study",
+     "third": "#1 Company You Keep",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 5,
+     "post": "4:35 PM",
+     "top": "#9 Miracle Mark",
+     "second": "#4 Footprint",
+     "third": "#10 Guns and Glory",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 6,
+     "post": "5:05 PM",
+     "top": "#3 Tum Tap",
+     "second": "#5 Drink This Cup",
+     "third": "#6 Stipulate",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 7,
+     "post": "5:35 PM",
+     "top": "#2 Second Opinion",
+     "second": "#9 Etna",
+     "third": "#3 Summer Memories",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 8,
+     "post": "6:05 PM",
+     "top": "#7 Lambo",
+     "second": "#5 American Xperiment",
+     "third": "#1 Prayforpeace",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Fair Grounds",
+     "race": 9,
+     "post": "6:35 PM",
+     "top": "#8 Jazzy Gal",
+     "second": "#7 Visionista",
+     "third": "#5 One Line Ruler",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 1,
+     "post": "12:20 PM",
+     "top": "#4 Instantly",
+     "second": "#8 Cuban Cowboy",
+     "third": "#3 Unreachable Star",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 2,
+     "post": "12:49 PM",
+     "top": "#6 Bama Jamma",
+     "second": "#2 La Leal",
+     "third": "#1 Guerrera",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 3,
+     "post": "1:18 PM",
+     "top": "#4 Foligno",
+     "second": "#5 Leo's Rocket",
+     "third": "#2 Noahs Pride",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 4,
+     "post": "1:47 PM",
+     "top": "#4 Frosty Belle",
+     "second": "#1 Golden Valley",
+     "third": "#3 Zealot",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 5,
+     "post": "2:17 PM",
+     "top": "#1 Chef Curry",
+     "second": "#2 Donegal Ceili",
+     "third": "#6 Woogie",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 6,
+     "post": "2:47 PM",
+     "top": "#6 To the Eastside",
+     "second": "#8 Saltwater Cowboy",
+     "third": "#3 Grim Reaper",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 7,
+     "post": "3:18 PM",
+     "top": "#4 Assertiveness",
+     "second": "#5 Gold Foot",
+     "third": "#8 One Time Willard",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 8,
+     "post": "3:49 PM",
+     "top": "#1 Cassiar",
+     "second": "#5 Just Singing",
+     "third": "#7 Maria Louise",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Gulfstream",
+     "race": 9,
+     "post": "4:19 PM",
+     "top": "#3 Le Amazonia",
+     "second": "#8 Laigina",
+     "third": "#9 Vindicate Cha Cha",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 1,
+     "post": "1:30 PM",
+     "top": "#4 One Way Or Another",
+     "second": "#1 Hush It Honey",
+     "third": "#2 Walk Away Kaye",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 2,
+     "post": "1:58 PM",
+     "top": "#7 Our Liberty Belle",
+     "second": "#2 Lil Town Sis",
+     "third": "#4 Riobella",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 3,
+     "post": "2:28 PM",
+     "top": "#3 Chandon",
+     "second": "#8 Well Aware",
+     "third": "#7 Miss Arlington",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 4,
+     "post": "2:58 PM",
+     "top": "#6 Get Her Number",
+     "second": "#8 Aero Star",
+     "third": "#3 Nabokov",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 5,
+     "post": "3:28 PM",
+     "top": "#8 Castle Run",
+     "second": "#9 Audubon Road",
+     "third": "#1 Big Braciole",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 6,
+     "post": "3:58 PM",
+     "top": "#6 Flanker",
+     "second": "#3 Union Star",
+     "third": "#8 Stormy Boy",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 7,
+     "post": "4:28 PM",
+     "top": "#8 Pride's Prince",
+     "second": "#5 Proprietary Trade",
+     "third": "#1 Mister Mmmmm",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 8,
+     "post": "4:58 PM",
+     "top": "#6 Multitask",
+     "second": "#2 Raymond",
+     "third": "#8 Devil's Tower",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 9,
+     "post": "5:26 PM",
+     "top": "#8 Groveland",
+     "second": "#6 Drake's Passage",
+     "third": "#7 Native Land",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Oaklawn",
+     "race": 10,
+     "post": "5:54 PM",
+     "top": "#10 Margin of Air",
+     "second": "#2 Bourbon Society",
+     "third": "#7 Coach Cronin",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 1,
+     "post": "12:33 PM",
+     "top": "#6 Top Recruit",
+     "second": "#1 Sell It",
+     "third": "#5 Chromed Impulse",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 2,
+     "post": "1:03 PM",
+     "top": "#6 Miss Interpatation",
+     "second": "#5 Luminous Secret",
+     "third": "#1 My Cajun Lady",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 3,
+     "post": "1:34 PM",
+     "top": "#6 Tiz Awesome",
+     "second": "#2 Tiz a Princess",
+     "third": "#1 Ashweee",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 4,
+     "post": "2:04 PM",
+     "top": "#1 St Joe Kmac",
+     "second": "#4 Souper Document",
+     "third": "#5 Troegeneightor",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 5,
+     "post": "2:33 PM",
+     "top": "#9 Mrs. Katz",
+     "second": "#3 Atmidnight",
+     "third": "#4 Empress Ellie",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 6,
+     "post": "3:03 PM",
+     "top": "#7 Shahnameh",
+     "second": "#1 Louden",
+     "third": "#3 First Formation",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 7,
+     "post": "3:33 PM",
+     "top": "#9 Grace of Monaco",
+     "second": "#8 Matadora",
+     "third": "#2 Queen Pat",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 8,
+     "post": "4:03 PM",
+     "top": "#2 Practical Bling",
+     "second": "#1 All Over It",
+     "third": "#4 Bonita Sue",
+     "blue": false,
+     "skip": ""
+    },
+    {
+     "track": "Tampa Bay",
+     "race": 9,
+     "post": "4:40 PM",
+     "top": "#2 Chingu",
+     "second": "#3 Rawayana",
+     "third": "#9 Mystic Isle",
+     "blue": false,
+     "skip": ""
+    }
+   ],
+   "scratch_note": "Belmont, Gulfstream, Tampa Bay and Fair Grounds scratches are in. Oaklawn is checked before its first post."
+  }
  },
  "previous": {
   "date": "2026-12-31",
