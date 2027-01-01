@@ -915,7 +915,30 @@
      "skip": ""
     }
    ],
-   "scratch_note": "Belmont, Gulfstream, Tampa Bay and Fair Grounds scratches are in. Oaklawn is checked before its first post."
+   "scratch_note": "",
+   "scratch_pulls": [
+    {
+     "time": "10:35 AM ET",
+     "tracks": [
+      "Belmont",
+      "Gulfstream",
+      "Tampa Bay",
+      "Fair Grounds"
+     ]
+    },
+    {
+     "time": "12:31 PM ET",
+     "tracks": [
+      "Oaklawn"
+     ]
+    }
+   ],
+   "scratches_in": [
+    "Belmont",
+    "Gulfstream",
+    "Tampa Bay",
+    "Fair Grounds"
+   ]
   }
  },
  "previous": {
