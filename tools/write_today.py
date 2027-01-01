@@ -24,6 +24,14 @@ Dawn switch (runbook adopted Nov 29, 2026):
   Morning run, after each scratch pull that changes something:
     python3 tools/write_today.py --in day.json [--fullcard-csv fullcard_MMDD_scr.csv] --push
   -> rewrites "day" in place (same date required); publish_at and "previous" stay.
+  Scratches line at the top of the Full Card (Chris, Jan 1, 2027):
+    evening:  add one --pull per scratch pull:
+        --pull "10:41 AM ET=Belmont,Gulfstream,Tampa Bay" --pull "2:00 PM ET=Santa Anita"
+    after EVERY pull, even when no pick changed: add --scratches-in "Belmont,Gulfstream,Tampa Bay"
+        to the morning update. When nothing else changed, run it by itself:
+        python3 tools/write_today.py --scratches-in "Santa Anita" --updated "2:10 PM ET" --push
+  -> a track shows its pull time until it is listed as in; then the time goes away. Tracks already in
+     stay in. Use fullcard_scratch_note only for extras (races off the turf), not for which tracks are in.
 
 day.json:
 {
@@ -150,6 +158,40 @@ def public_record_from(path):
     return rec, totals
 
 
+def parse_pull(v):
+    time, _, tracks = v.partition("=")
+    tracks = [t.strip() for t in tracks.split(",") if t.strip()]
+    if not (time.strip() and tracks):
+        sys.exit(f'bad --pull {v!r}: use "10:41 AM ET=Belmont,Gulfstream"')
+    return {"time": time.strip(), "tracks": tracks}
+
+
+def scratch_fields(day, prev_fc, pulls, scratches_in):
+    """Pull times and tracks already in, kept on the full card; earlier values carry over the same day."""
+    fc = day.get("fullcard")
+    if fc is None:
+        if pulls or scratches_in:
+            sys.exit("--pull/--scratches-in need a full card for the day")
+        return
+    fc["scratch_pulls"] = [parse_pull(p) for p in pulls] if pulls else prev_fc.get("scratch_pulls", [])
+    new = [t.strip() for t in (scratches_in or "").split(",") if t.strip()]
+    fc["scratches_in"] = list(dict.fromkeys(prev_fc.get("scratches_in", []) + new))
+    card = {r["track"] for r in fc["rows"]}
+    timed = [t for p in fc["scratch_pulls"] for t in p["tracks"]]
+    bad = sorted((set(timed) | set(new)) - card)
+    if bad:
+        sys.exit(f"scratch tracks not on the full card: {', '.join(bad)} (card has {', '.join(sorted(card))})")
+    if len(timed) != len(set(timed)):
+        sys.exit("a track is in two --pull times; list each track once")
+    if fc["scratch_pulls"]:
+        if card - set(timed):
+            sys.exit(f"no --pull time for: {', '.join(sorted(card - set(timed)))}")
+    elif new:
+        sys.exit("--scratches-in needs the day's --pull times (none are loaded yet)")
+    else:
+        print("note: no --pull times for this card, so the Full Card shows none")
+
+
 def check(d):
     for k in REQ:
         if k not in d:
@@ -181,6 +223,9 @@ def main():
     ap.add_argument("--new-day", action="store_true", help="evening load: current day becomes previous, switch at civil dawn")
     ap.add_argument("--publish-at", help="override the switch time (ISO UTC, e.g. 2026-12-31T11:42:00Z); 'now' to switch at once")
     ap.add_argument("--fullcard-csv")
+    ap.add_argument("--pull", action="append", help='scratch pull time and its tracks, e.g. "10:41 AM ET=Belmont,Gulfstream"; repeat')
+    ap.add_argument("--scratches-in", help='tracks whose scratches are in, e.g. "Belmont,Gulfstream"')
+    ap.add_argument("--updated", help='with --scratches-in and no --in: the update time, e.g. "2:10 PM ET"')
     ap.add_argument("--record-json")
     ap.add_argument("--public-record-json", help="official Blue Ribbon + top selection record (same periods); replaces --record-json")
     ap.add_argument("--results-csv", help="previous day's results, one row per race")
@@ -200,8 +245,11 @@ def main():
                     "selections": [], "no_picks": True, "picks_back": a.picks_back,
                     "fullcard": {"rows": [], "scratch_note": ""}})
         a.new_day = True
+    elif not a.src and a.scratches_in and a.updated and not a.new_day:
+        day = json.load(open(OUT))["day"]      # only the scratches line (and the update time) changes
+        day.update({"phase": "morning", "updated": a.updated})
     elif not a.src:
-        sys.exit("--in day.json is required (except with --no-picks)")
+        sys.exit("--in day.json is required (except with --no-picks, or --scratches-in with --updated)")
     else:
         day = json.load(open(a.src))
     if a.sample:
@@ -221,6 +269,8 @@ def main():
         day["fullcard"] = cur["fullcard"]
         if "fullcard_scratch_note" in day:
             day["fullcard"]["scratch_note"] = day.pop("fullcard_scratch_note")
+    if not a.no_picks:
+        scratch_fields(day, (cur.get("fullcard") or {}) if cur.get("date") == day["date"] else {}, a.pull, a.scratches_in)
     if a.results_csv:
         res = results_from(a.results_csv, a.results_json)
         rd = datetime.date.fromisoformat(a.results_date) if a.results_date else \

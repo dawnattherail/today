@@ -49,7 +49,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     '.dtr #dar-blue{scroll-margin-top:90px}' +
     '@media(max-width:760px){.dtr .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dtr .four>.card{min-height:122px;padding:9px 12px}.dtr a.tile b{font-size:.95rem}.dtr a.tile u{display:none}.dtr .four .trk{font-size:.98rem}.dtr .four .tag{font-size:.66rem}}' +
     '.dtr .tot{margin:18px 0 0;font-size:.95rem;color:#154750}' +
-    '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}' +
+    '.dtr .scr{margin:18px 0 0;font-size:.95rem;background:#FBF6EA;border-left:4px solid #E0A226;padding:10px 14px;border-radius:8px}.dtr .scr p{margin:0 0 4px}.dtr .scr p:last-child{margin:0}.dtr .scr.top{margin:6px 0 16px}' +
     '.dtr .sample{background:#FBEBC4;color:#7A5410;padding:6px 10px;border-radius:8px;font-size:.85rem;margin:0 0 14px}' +
     /* Full Cards */
     '.dtr .legend{font-size:.9rem;color:#3b5a60;margin:0 0 18px}' +
@@ -145,6 +145,25 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
       (d.no_picks ? '' : '<div class="scr"><p><b>Scratches</b> (Blue Ribbon Selections only)</p>' + scr + '</div>'));
   }
 
+  function names(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+
+  /* Scratches line (Chris, Jan 1 2027): right under the Full Card heading. A track shows its pull
+     time until its scratches are in; then the time goes away and the track is listed as in. */
+  function scratchLine(fc) {
+    var pulls = fc.scratch_pulls || [], done = [], wait = [];
+    pulls.forEach(function (p) {
+      var left = p.tracks.filter(function (t) { return (fc.scratches_in || []).indexOf(t) < 0; });
+      p.tracks.forEach(function (t) { if (left.indexOf(t) < 0) done.push(t); });
+      if (left.length) wait.push(esc(names(left)) + " at <b>" + esc(p.time) + "</b>");
+    });
+    var s = [];
+    if (pulls.length && !wait.length) s.push("All tracks are in.");
+    else if (done.length) s.push(esc(names(done)) + (done.length > 1 ? " are in." : " is in."));
+    if (wait.length) s.push((done.length ? "Still to come: " : "Coming in: ") + wait.join("; ") + ".");
+    if (fc.scratch_note) s.push(fc.scratch_note);
+    return '<p class="scr top"><b>Scratches:</b> ' + (s.join(" ") || "Checked about an hour before each track's first post.") + '</p>';
+  }
+
   function fullcard(el, d) {
     if (d.no_picks) {
       el.innerHTML = wrap((d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
@@ -156,7 +175,7 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
     fc.rows.forEach(function (r) { if (!byTrack[r.track]) { byTrack[r.track] = []; order.push(r.track); } byTrack[r.track].push(r); });
     order.sort();
     var html = (d.sample ? '<p class="sample">' + esc(d.status_line) + '</p>' : '') +
-      '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' +
+      '<p class="date">' + esc(d.date_label) + '</p><h2>Full Card</h2>' + (order.length ? scratchLine(fc) : '') +
       '<p class="legend">Birdie\'s A, B and C selections in every race we cover: A is the top pick, then B and C. These are picks, not bets. Our bets are the <span class="key">' + ROS_S + 'Blue Ribbon Selections</span>, highlighted in blue.</p>';
     order.forEach(function (t) {
       var rows = byTrack[t].sort(function (a, b) { return a.race - b.race; }).map(function (r) {
@@ -167,7 +186,6 @@ var DAR_CHANNEL = 'https://www.youtube.com/channel/UCM9kA2gOvyAzKtxpaBLnxSg'; //
       html += '<div class="fc"><p class="trk">' + esc(t) + '</p><table><tr><th>Race</th><th>Post (ET)</th><th>A</th><th>B</th><th>C</th></tr>' + rows + '</table></div>';
     });
     if (!order.length) html += '<p>No races today.</p>';
-    html += '<p class="scr"><b>Scratches:</b> ' + (fc.scratch_note || "Scratches are marked here after each track's scratch check.") + '</p>';
     el.innerHTML = wrap(html);
   }
 
